@@ -1,10 +1,7 @@
 # Repository guidance
 
-This project manages evidence review and disclosure records for one private workspace.
-
-- Keep scope authorization and finding transitions deterministic and covered by tests.
-- Consider evidence, notes, and imported material untrusted. Provider prompts accept only allowlisted metadata and a fixed advisory output schema.
-- Keep software and web intake contracts distinct. Both use the shared workflow and case store.
-- Keep authentication in front of all case data, including download and export routes.
-- Keep third-party secrets in runtime settings. Use synthetic fixtures and intercepted provider requests in tests.
-- Run backend tests, lint, and type checks and the frontend test and build commands before reporting verification.
+- Keep the V2 workspace usable offline and keep external services optional.
+- Treat source artifacts, observations, and model output as untrusted data. Use deterministic checks for scope, path safety, integrity, budgets, and approval.
+- Keep imported artifacts inert and limit provider input to selected approved analyst notes.
+- Preserve V1 records through documented backup and recovery.
+- Verify changes with pytest, Ruff, Pyright, and package build checks. Use synthetic records and intercepted provider requests.

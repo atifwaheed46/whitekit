@@ -1,0 +1,7 @@
+{
+  "notes": [
+    "The synthetic case says the documented expected behavior was denied.",
+    "The attached training log says the observed result was allowed.",
+    "The log does not identify which role was active. The recorded outcome alone may be insufficient to assess the claim."
+  ]
+}

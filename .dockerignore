@@ -1,10 +1,5 @@
-.git
-.env*
-**/.venv
-**/__pycache__
-**/node_modules
-**/dist
-**/.pytest_cache
-**/.ruff_cache
-**/*.db*
-**/*.dump
+*
+!pyproject.toml
+!README.md
+!whitekit/
+!whitekit/*.py

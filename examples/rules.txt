@@ -1,0 +1,3 @@
+Synthetic teaching snapshot. Use this solely inside a disposable offline demo workspace.
+The fictional whitekit-training-notes package at version 1.0.0 is eligible for the simulated workflow.
+A real authorization requires a current verified program scope and eligibility decision.
