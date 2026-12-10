@@ -1,0 +1,2 @@
+Simulation log. The training worksheet states that the expected permission check outcome was denied.
+The synthetic observation record states allowed under the same fixture inputs.

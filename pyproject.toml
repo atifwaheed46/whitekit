@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whitekit-research"
+version = "2.0.0"
+description = "Local evidence review and disclosure workspace"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.12,<3", "cryptography>=46,<49", "httpx>=0.28,<0.29"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10", "ruff>=0.15,<0.16", "pyright>=1.1.408,<2"]
+
+[project.scripts]
+whitekit = "whitekit.cli:main"
+
+[tool.setuptools]
+packages = ["whitekit"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.pyright]
+include = ["whitekit"]
+typeCheckingMode = "basic"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

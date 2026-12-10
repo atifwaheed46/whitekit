@@ -1,27 +1,22 @@
 # Architecture
 
-A single FastAPI application owns database writes. React uses the same origin and a cookie-backed session. The software intake accepts researcher-entered release metadata. The web intake accepts researcher-entered origins and release labels. Both feed the same evidence and disclosure workflow. Neither adapter fetches targets.
+The CLI is the single entry point. SQLite holds authorization, artifact inventories, evidence indexes, findings, review events, report revisions, usage reservations, and queued notifications. AES-GCM encrypts artifact contents, evidence, validation notes, rule snapshots, and report snapshots. Each encrypted record binds its identifier via associated data and records a SHA-256 checksum.
 
 ```mermaid
 flowchart LR
-    R[Researcher] --> UI[Private console]
-    UI --> API[Authenticated API]
-    API --> P[Scope and workflow policy]
-    P --> S[Software intake]
-    P --> W[Web intake]
-    S --> F[Finding lifecycle]
-    W --> F
-    F --> D[(PostgreSQL)]
-    F --> E[(Encrypted evidence)]
-    F --> O[Notification outbox]
-    O --> T[Telegram]
-    F --> X[Approved draft export]
+  U["Researcher"] --> C["Python CLI"]
+  C --> G["Current-rule and exact-release gate"]
+  G --> W["Artifact and case services"]
+  W --> D[("SQLite and encrypted blobs")]
+  G --> B["Bounded review and usage ledger"]
+  B --> P["Optional configured provider"]
+  P --> B
+  B --> D
+  C --> H["Human approval"]
+  H --> M["Markdown or JSON export"]
+  D --> N["Explicit notification delivery"]
 ```
 
-## Implementation order
+A single review invocation evaluates researcher-selected notes for a given role. Explicit invocation, rechecked authorization, transactional reservations, a bounded result schema, and an iteration limit govern the exchange. The source inventory is deterministic. Scope, validation, quality, and report-readiness roles produce evidence critiques. The disclosure renderer reads immutable human-supplied facts. SQLite write transactions protect updates and budget reservations from concurrent CLI calls.
 
-1. Define relational schemas, migrations, authentication, scope decisions, and audit attribution.
-2. Build separate intake adapters with scope-bound review jobs and the finding lifecycle.
-3. Bind encrypted evidence and documented review decisions to revisioned report snapshots.
-4. Add manual disclosure, reward tracking, notification delivery, and the dashboard.
-5. Exercise the end-to-end workflow and document deployment and operational limits.
+V1 source and migrations remain available in their Git revision. V2 uses its own database and encrypted backup format.
