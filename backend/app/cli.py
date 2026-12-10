@@ -47,7 +47,7 @@ def maintenance(factory: sessionmaker[Session], cfg: Settings, once: bool) -> No
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Research Console administration")
+    parser = argparse.ArgumentParser(description="Whitekit administration")
     sub = parser.add_subparsers(dest="command", required=True)
     add = sub.add_parser("add-user")
     add.add_argument("email")

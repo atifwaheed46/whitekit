@@ -56,8 +56,8 @@ const nav = [
   {
     name: 'Research engines',
     links: [
-      { label: 'Patchstack engine', path: '/patchstack', icon: CodeXml },
-      { label: 'Web research engine', path: '/web', icon: Globe2 },
+      { label: 'Software review', path: '/software', icon: CodeXml },
+      { label: 'Website & API review', path: '/web', icon: Globe2 },
     ],
   },
   {
@@ -102,8 +102,8 @@ function Brand() {
         <i />
       </span>
       <div>
-        <strong>Research Console</strong>
-        <small>Patchstack workspace</small>
+        <strong>Whitekit</strong>
+        <small>Evidence review</small>
       </div>
     </div>
   )
@@ -281,8 +281,8 @@ function Workspace({ identity, onExit }: { identity: Identity; onExit: () => voi
     page = <DetailPage {...shared} id={path.split('/')[2]} demo={identity.demo} />
   else if (path === '/findings') page = <FindingsPage {...shared} initialQuery={query} />
   else if (path === '/programs') page = <ProgramsPage {...shared} />
-  else if (path === '/patchstack' || path === '/web')
-    page = <EnginePage {...shared} engine={path === '/patchstack' ? 'software' : 'web'} />
+  else if (path === '/software' || path === '/web')
+    page = <EnginePage {...shared} engine={path === '/software' ? 'software' : 'web'} />
   else if (path === '/jobs') page = <JobsPage {...shared} />
   else if (path === '/agents') page = <AgentsPage {...shared} />
   else if (collections[path]) page = <RecordsPage key={path} {...shared} collection={collections[path]} />
@@ -455,7 +455,7 @@ function App() {
   if (identity === undefined)
     return (
       <div className="login-screen">
-        <p className="muted">Loading Research Console…</p>
+        <p className="muted">Loading Whitekit…</p>
       </div>
     )
   return identity ? (

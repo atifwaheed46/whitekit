@@ -46,7 +46,7 @@ def deliver_one(db: Session, config: Settings, client: httpx.Client) -> bool:
             f"https://api.telegram.org/bot{config.telegram_token}/sendMessage",
             json={
                 "chat_id": config.telegram_chat,
-                "text": f"Research Console\n\n{MESSAGES[item.kind]} Open the private dashboard for details.",
+                "text": f"Whitekit\n\n{MESSAGES[item.kind]} Open the private dashboard for details.",
             },
         )
         if response.is_success and response.json().get("ok") is True:

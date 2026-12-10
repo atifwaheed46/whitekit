@@ -27,7 +27,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from app import agents, reporting, security
-from app.config import Settings
+from app.config import DEMO_EMAIL, Settings
 from app.database import begin_write, connect
 from app.models import (
     Agent,
@@ -221,7 +221,7 @@ Admin: TypeAlias = Annotated[User, Depends(admin)]
 def create_app(config: Settings | None = None) -> FastAPI:
     config = config or Settings.from_env()
     app = FastAPI(
-        title="Research Console API",
+        title="Whitekit API",
         version="0.1.0",
         docs_url=None,
         redoc_url=None,
@@ -320,7 +320,12 @@ def create_app(config: Settings | None = None) -> FastAPI:
     def demo_login(response: Response, db: Db):
         if not config.demo:
             raise fail(404, "Demo access is unavailable")
-        user = db.scalar(select(User).where(User.email == "demo@research-console.test"))
+        user = db.scalar(select(User).where(User.email == DEMO_EMAIL))
+        if user is None:
+            # Keep demo workspaces seeded before the rename accessible.
+            user = db.scalar(
+                select(User).where(User.email == "demo@research-console.test")
+            )
         if user is None:
             raise fail(503, "Demo records have not been seeded")
         return start_session(db, user, response)

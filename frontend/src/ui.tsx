@@ -255,7 +255,7 @@ export function FindingsTable({ rows, go }: { rows: Item[]; go: (path: string) =
           value: (item) => (
             <span className="engine-label">
               <i className={item.asset?.engine === 'web' ? 'web-dot' : ''} />
-              {item.asset?.engine === 'web' ? 'Web' : 'Patchstack'}
+              {item.asset?.engine === 'web' ? 'Web' : 'Software'}
             </span>
           ),
         },

@@ -8,7 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.agents import seed_agents
-from app.config import Settings
+from app.config import DEMO_EMAIL, Settings
 from app.models import (
     Asset,
     Authorization,
@@ -93,7 +93,7 @@ def seed_demo(db: Session, config: Settings) -> None:
     user = record(
         db,
         User(
-            email="demo@research-console.test",
+            email=DEMO_EMAIL,
             password_hash=PASSWORDS.hash(secrets.token_urlsafe(32)),
             role="admin",
         ),
@@ -101,20 +101,23 @@ def seed_demo(db: Session, config: Settings) -> None:
     verifier = record(
         db,
         User(
-            email="reviewer@research-console.test",
+            email="reviewer@whitekit.test",
             password_hash=PASSWORDS.hash(secrets.token_urlsafe(32)),
             role="researcher",
         ),
     )
-    patchstack = record(db, Program(name="Patchstack", url="https://patchstack.com/"))
-    secondary = record(
+    software_program = record(
+        db,
+        Program(name="Example Software Program", url="https://software.example.test/"),
+    )
+    web_program = record(
         db, Program(name="Example Web Program", url="https://example.test/")
     )
     assets = {}
     current = now()
     for program, allowed in (
-        (patchstack, ["wordpress_plugin", "npm"]),
-        (secondary, ["api", "web"]),
+        (software_program, ["wordpress_plugin", "npm"]),
+        (web_program, ["api", "web"]),
     ):
         rule = record(
             db,
@@ -133,11 +136,11 @@ def seed_demo(db: Session, config: Settings) -> None:
         )
         identifiers = (
             ("template-garden", "activity-digest", "media-toolbox")
-            if program == patchstack
+            if program == software_program
             else ("workspace-api", "preview-studio")
         )
         for index, slug in enumerate(identifiers):
-            engine = "software" if program == patchstack else "web"
+            engine = "software" if program == software_program else "web"
             asset = record(
                 db,
                 Asset(

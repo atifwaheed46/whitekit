@@ -108,7 +108,7 @@ export async function newAsset(engine: 'software' | 'web') {
         'Program',
         programs,
         (item) => item.name || '',
-        programs.find((item) => item.name === 'Patchstack' && engine === 'software')?.id,
+        programs.length === 1 ? programs[0].id : undefined,
       ),
       select('ecosystem', 'Ecosystem', engine === 'software' ? ecosystems.slice(0, 5) : ecosystems.slice(5)),
       text('name', 'Display name'),

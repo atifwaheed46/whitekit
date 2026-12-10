@@ -244,10 +244,10 @@ export function OverviewPage({
           </div>
           {[
             {
-              path: '/patchstack',
+              path: '/software',
               icon: <CodeXml size={19} />,
               engine: 'software',
-              title: 'Patchstack',
+              title: 'Software review',
               desc: 'WordPress, npm & dependencies',
             },
             {

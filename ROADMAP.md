@@ -3,7 +3,7 @@
 Implemented in this release
 
 - PostgreSQL-backed case management and Alembic migrations, with SQLite for local development.
-- Patchstack-first software and secondary web evidence intake, plus asset-level authorization and review job control.
+- Software and web evidence intake, plus asset-level authorization and review job control.
 - Encrypted evidence, independent reviewer checks, disclosure drafts, exports, manual submission and payment history, and research notes.
 - React dashboard, audit trail, and optional Telegram and advisory model adapters.
 - Docker Compose deployment configuration and database-backed maintenance and notification worker.

@@ -2,6 +2,8 @@ import base64
 import os
 from dataclasses import dataclass, field
 
+DEMO_EMAIL = "demo@whitekit.test"
+
 
 @dataclass(frozen=True)
 class Settings:

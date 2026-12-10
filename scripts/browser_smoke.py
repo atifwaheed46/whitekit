@@ -57,6 +57,6 @@ with sync_playwright() as playwright:
     if screenshots:
         mobile.screenshot(path=Path(screenshots, "overview-mobile.png"), full_page=True)
     mobile.get_by_role("button", name="Open navigation").click()
-    mobile.get_by_role("link", name="Patchstack engine").click()
-    expect(mobile.get_by_role("heading", name="Patchstack engine")).to_be_visible()
+    mobile.get_by_role("link", name="Software review").click()
+    expect(mobile.get_by_role("heading", name="Software review")).to_be_visible()
     print("Chromium smoke checks passed on desktop and mobile.")

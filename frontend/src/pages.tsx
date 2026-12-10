@@ -328,11 +328,11 @@ export function EnginePage({
   return (
     <>
       <PageHeader
-        title={software ? 'Patchstack engine' : 'Web research engine'}
+        title={software ? 'Software review' : 'Website & API review'}
         description={
           software
             ? 'Review evidence for registered WordPress releases, npm packages, and dependencies.'
-            : 'Review imported evidence for registered applications and APIs.'
+            : 'Review website files and other evidence for registered websites and APIs.'
         }
         action={button('Register asset', () => open(forms.newAsset(engine)), true)}
       />
