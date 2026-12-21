@@ -1,7 +1,7 @@
-/** Deterministic bare-CWE routing into Shannon's six internal classes. */
+/** Deterministic bare-CWE routing into Whitekit's six internal classes. */
 
 import type { ReconciliationClass } from '../../../types/reconciliation.js';
-import type { Confidence, CWEMapping, ShannonCategory } from './types.js';
+import type { Confidence, CWEMapping, WhitekitCategory } from './types.js';
 
 export const CWE_TO_CATEGORY: Readonly<Record<string, CWEMapping>> = Object.freeze({
   'CWE-89': { category: 'INJECTION', name: 'SQL Injection', priority: 'P1' },
@@ -74,7 +74,7 @@ export const CWE_TO_CATEGORY: Readonly<Record<string, CWEMapping>> = Object.free
 });
 
 // Routing to `miscellaneous` (rather than dropping the finding) is what lets every schema-valid
-// SARIF result reach exploitation even when its CWE is not one of the ones Shannon names explicitly:
+// SARIF result reach exploitation even when its CWE is not one of the ones Whitekit names explicitly:
 // an unrecognized bare CWE still gets its own producer identity and its own exploitation task, just
 // without a specific category name and at the lowest priority.
 /** Unknown, but schema-valid, bare CWEs are retained for the generalist class. */
@@ -82,8 +82,8 @@ export function unmappedMapping(ruleId: string): CWEMapping {
   return { category: 'MISC', name: ruleId, priority: 'P3' };
 }
 
-export function vulnerabilityClassToCategory(vulnerabilityClass: ReconciliationClass): ShannonCategory {
-  const categories: Record<ReconciliationClass, ShannonCategory> = {
+export function vulnerabilityClassToCategory(vulnerabilityClass: ReconciliationClass): WhitekitCategory {
+  const categories: Record<ReconciliationClass, WhitekitCategory> = {
     injection: 'INJECTION',
     xss: 'XSS',
     auth: 'AUTH',

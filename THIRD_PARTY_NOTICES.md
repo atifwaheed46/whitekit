@@ -1,14 +1,14 @@
 # Third-Party Notices
 
-Shannon incorporates and adapts material from third-party open-source projects.
+Whitekit incorporates and adapts material from third-party open-source projects.
 
-Shannon as a whole is distributed under the GNU Affero General Public License,
-version 3.0 (see LICENSE). Third-party material incorporated into Shannon
+Whitekit as a whole is distributed under the GNU Affero General Public License,
+version 3.0 (see LICENSE). Third-party material incorporated into Whitekit
 remains subject to the attribution and notice requirements of its own license.
 
 ## Pi
 
-Shannon uses Pi as part of its agent framework.
+Whitekit uses Pi as part of its agent framework.
 
 Project: https://github.com/earendil-works/pi
 License: MIT
@@ -19,7 +19,7 @@ The applicable license is reproduced at `LICENSES/MIT-Pi.txt`.
 
 ## Mantis
 
-Portions of Shannon's Capella agentic SAST implementation, specifically the
+Portions of Whitekit's Capella agentic SAST implementation, specifically the
 agent prompts, are derived from the Mantis project.
 
 - Project:         https://github.com/google/mantis
@@ -35,8 +35,8 @@ reside under:
 - apps/worker/prompts/partials/      (capella-*.hbs prompt partials)
 - apps/worker/prompts/sast/capella/  (prompt templates)
 
-The Mantis-derived material has been substantially modified by Keygraph
-for use within Shannon, including adaptation to Shannon's agent
+The Mantis-derived material has been substantially modified by Whitekit
+for use within Whitekit, including adaptation to Whitekit's agent
 architecture and the Pi agent framework.
 
 Copyright and attribution notices from the original Mantis material

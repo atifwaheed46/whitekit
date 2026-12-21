@@ -39,9 +39,9 @@ const MAX_LIST_RESULTS = 500;
 const DEFAULT_LIST_RESULTS = 200;
 const MAX_OUTPUT_BYTES = 64 * 1024;
 // Task formation reads the live repository, so these read-only tools are the sole barrier keeping the
-// model out of `.git` (source history), `.shannon` (scan internals, incl. the deliverables Git repo),
+// model out of `.git` (source history), `.whitekit` (scan internals, incl. the deliverables Git repo),
 // and `.pi` (credentials). Always denied, whatever extra denies a caller passes.
-const ALWAYS_DENIED_PATHS = Object.freeze(['.git', '.shannon', '.pi'] as const);
+const ALWAYS_DENIED_PATHS = Object.freeze(['.git', '.whitekit', '.pi'] as const);
 const TRANSIENT_IO_CODES = new Set([
   'EAGAIN',
   'EBUSY',

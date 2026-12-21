@@ -1,9 +1,9 @@
 /**
- * Shannon CLI — AI Pentester for Web Apps and APIs
+ * Whitekit CLI — AI Pentester for Web Apps and APIs
  *
  * Unified CLI supporting two modes:
  *   Local mode: Run from cloned repo — builds locally, mounts prompts, uses ./workspaces/
- *   NPX mode:   Run via npx — pulls from Docker Hub, uses ~/.shannon/
+ *   NPX mode:   Run via npx — pulls from Docker Hub, uses ~/.whitekit/
  *
  * Mode is auto-detected based on presence of Dockerfile + docker-compose.yml + prompts/
  * in the current working directory.
@@ -48,14 +48,14 @@ function blockSudo(): void {
   if (isSudo) {
     failWith(
       'CLI_PRECONDITION_FAILED',
-      'Shannon must not be run with sudo.',
+      'Whitekit must not be run with sudo.',
       'Re-run this command as your normal user.',
       ...linuxHints,
     );
   }
   failWith(
     'CLI_PRECONDITION_FAILED',
-    'Shannon must not be run as the root user.',
+    'Whitekit must not be run as the root user.',
     'Switch to a regular user account and re-run this command.',
     ...linuxHints,
   );
@@ -67,9 +67,9 @@ function blockNativeWindows(): void {
 
   failWith(
     'CLI_PRECONDITION_FAILED',
-    'Shannon does not run on native Windows.',
-    'Run Shannon inside WSL2. Setup instructions:',
-    'https://github.com/KeygraphHQ/shannon/blob/main/docs/platforms.md',
+    'Whitekit does not run on native Windows.',
+    'Run Whitekit inside WSL2. Setup instructions:',
+    'https://github.com/atifwaheed46/whitekit/blob/main/docs/platforms.md',
   );
 }
 
@@ -98,7 +98,7 @@ function renderStartOptions(): string {
 
 /**
  * Render the command list with the description column aligned. Padding is computed from the
- * widest command, so it lines up regardless of the prefix (`npx @keygraph/shannon` vs `./shannon`).
+ * widest command, so it lines up regardless of the prefix (`npx whitekit` vs `./whitekit`).
  */
 function renderUsage(prefix: string, mode: Mode): string {
   const rows: ReadonlyArray<readonly [string, string]> = [
@@ -125,7 +125,7 @@ function renderUsage(prefix: string, mode: Mode): string {
 
 /**
  * A boxed "start your first scan" call to action, shown in help when no scans exist
- * yet. Prefix-aware, so local mode renders `./shannon start …`.
+ * yet. Prefix-aware, so local mode renders `./whitekit start …`.
  */
 function renderFirstScanBox(prefix: string): string {
   const command = `${prefix} start -u <url> -r <path>`;
@@ -141,7 +141,7 @@ function showHelp(withSplash: boolean): void {
   const mode = getMode();
   const prefix = commandPrefix();
 
-  const header = withSplash ? '' : '\nShannon — AI Pentester by Keygraph\n';
+  const header = withSplash ? '' : '\nWhitekit — AI Pentester by Whitekit\n';
   const firstScan = stdoutIsTerminal() ? `\n${renderFirstScanBox(prefix)}\n` : '';
 
   console.log(`${header}${firstScan}
@@ -160,18 +160,18 @@ Examples:
 
 Run '${prefix} <command> --help' for help on a specific command.
 
-Docs & source: https://github.com/KeygraphHQ/shannon
+Docs & source: https://github.com/atifwaheed46/whitekit
 `);
 }
 
 /**
- * First-run guidance for a bare `npx @keygraph/shannon` invocation when neither a
+ * First-run guidance for a bare `npx whitekit` invocation when neither a
  * credentials file nor an exported shell credential exists. Walks the user to `setup`.
  */
 function showSetupPrompt(): void {
   const prefix = commandPrefix();
   console.log(`
-Welcome to Shannon — AI Pentester by Keygraph
+Welcome to Whitekit — AI Pentester by Whitekit
 
 No credentials configured yet. To get started, run:
 
@@ -298,7 +298,7 @@ function resolveViewingWorkspace(positional: string | undefined, usage: string):
 // === Main Dispatch ===
 
 async function main(): Promise<void> {
-  // A reader that closes early (e.g. `shannon logs my-scan | head`) makes writes
+  // A reader that closes early (e.g. `whitekit logs my-scan | head`) makes writes
   // to stdout raise EPIPE. That's normal for a piped CLI, not a crash — exit quietly
   // instead of letting Node dump an unhandled-error stack trace.
   process.stdout.on('error', (err: NodeJS.ErrnoException) => {

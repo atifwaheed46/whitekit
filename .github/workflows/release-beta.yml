@@ -31,7 +31,7 @@ jobs:
           set -euo pipefail
 
           BASE="3.0.0"
-          LATEST=$(npm view "@keygraph/shannon" dist-tags.beta 2>/dev/null || echo "")
+          LATEST=$(npm view "whitekit" dist-tags.beta 2>/dev/null || echo "")
 
           if [[ "$LATEST" == "$BASE-beta."* ]]; then
             # Same base version — increment the beta counter (e.g. 3.0.0-beta.2 -> 3.0.0-beta.3)
@@ -82,7 +82,7 @@ jobs:
           platforms: ${{ matrix.platform }}
           provenance: mode=max
           sbom: true
-          outputs: type=image,name=keygraph/shannon,push-by-digest=true,name-canonical=true,push=true
+          outputs: type=image,name=atifwaheed46/whitekit,push-by-digest=true,name-canonical=true,push=true
 
       - name: Export digest
         run: |
@@ -129,21 +129,21 @@ jobs:
         working-directory: /tmp/digests
         run: |
           docker buildx imagetools create \
-            --tag "keygraph/shannon:${{ needs.preflight.outputs.version }}" \
-            $(printf 'keygraph/shannon@sha256:%s ' *)
+            --tag "atifwaheed46/whitekit:${{ needs.preflight.outputs.version }}" \
+            $(printf 'atifwaheed46/whitekit@sha256:%s ' *)
 
       - name: Inspect image
         id: inspect
         run: |
-          docker buildx imagetools inspect "keygraph/shannon:${{ needs.preflight.outputs.version }}"
-          DIGEST="sha256:$(docker buildx imagetools inspect --raw "keygraph/shannon:${{ needs.preflight.outputs.version }}" | sha256sum | cut -d' ' -f1)"
+          docker buildx imagetools inspect "atifwaheed46/whitekit:${{ needs.preflight.outputs.version }}"
+          DIGEST="sha256:$(docker buildx imagetools inspect --raw "atifwaheed46/whitekit:${{ needs.preflight.outputs.version }}" | sha256sum | cut -d' ' -f1)"
           echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
 
       - name: Install cosign
         uses: sigstore/cosign-installer@ba7bc0a3fef59531c69a25acd34668d6d3fe6f22 # v4.1.0
 
       - name: Sign Docker image
-        run: cosign sign --yes "keygraph/shannon@${{ steps.inspect.outputs.digest }}"
+        run: cosign sign --yes "atifwaheed46/whitekit@${{ steps.inspect.outputs.digest }}"
 
       - name: Verify Docker image signature
         run: |
@@ -151,7 +151,7 @@ jobs:
           cosign verify \
             --certificate-oidc-issuer https://token.actions.githubusercontent.com \
             --certificate-identity https://github.com/${{ github.repository }}/.github/workflows/release-beta.yml@${{ github.ref }} \
-            "keygraph/shannon@${{ steps.inspect.outputs.digest }}"
+            "atifwaheed46/whitekit@${{ steps.inspect.outputs.digest }}"
 
   publish-npm:
     name: Publish npm (beta)
@@ -185,12 +185,12 @@ jobs:
         run: pnpm install --lockfile-only
 
       - name: Build CLI
-        run: pnpm --filter @keygraph/shannon run build
+        run: pnpm --filter whitekit run build
 
       - name: Publish npm package
         working-directory: apps/cli
         run: |
-          if npm view "@keygraph/shannon@${{ needs.preflight.outputs.version }}" version 2>/dev/null; then
+          if npm view "whitekit@${{ needs.preflight.outputs.version }}" version 2>/dev/null; then
             echo "Version already published, skipping"
           else
             pnpm publish --access public --no-git-checks --tag beta

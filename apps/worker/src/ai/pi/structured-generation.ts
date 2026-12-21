@@ -103,7 +103,7 @@ async function generate(host: ModelHost, request: StructuredGenerationRequest): 
   }
 
   // `pending` and `deferred` are non-final provider states: completeSimple resolves only on a
-  // finished response and Shannon never requests a deferred one, so neither can carry a usable
+  // finished response and Whitekit never requests a deferred one, so neither can carry a usable
   // submission. Classify them the way a rejected request is classified, so the caller retries
   // instead of reading an empty response as a successful generation.
   if (response.stopReason === 'error' || response.stopReason === 'pending' || response.stopReason === 'deferred') {

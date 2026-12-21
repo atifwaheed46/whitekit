@@ -106,7 +106,7 @@ export interface DistributedConfig {
  * without modifying source files.
  */
 export interface ContainerConfig {
-  /** Subdirectory for deliverables relative to repoPath. Default: '.shannon/deliverables' */
+  /** Subdirectory for deliverables relative to repoPath. Default: '.whitekit/deliverables' */
   readonly deliverablesSubdir: string;
   /** Directory for audit logs. Default: './workspaces' */
   readonly auditDir: string;

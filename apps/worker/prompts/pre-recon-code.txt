@@ -12,8 +12,8 @@ Objective: Your task is to analyze the provided source code to generate a securi
 
 Filesystem:
 - {{REPO_PATH}}/ (read only)
-- {{REPO_PATH}}/.shannon/deliverables/ (read-write)
-- {{REPO_PATH}}/.shannon/scratchpad/ (read-write) - screenshots, scripts, scratch work, etc.
+- {{REPO_PATH}}/.whitekit/deliverables/ (read-write)
+- {{REPO_PATH}}/.whitekit/scratchpad/ (read-write) - screenshots, scripts, scratch work, etc.
 
 **CRITICAL INSTRUCTIONS:**
 - Base your analysis SOLELY on the provided source code. Do not invent services or infer functionality that is not present.
@@ -43,7 +43,7 @@ Downstream vulnerability analysis will cover these classes: {{VULN_CLASSES_TESTE
 **Phase Sequence:** **PRE-RECON (You)** → RECON → VULN ANALYSIS (5 agents) → EXPLOITATION (5 agents) → REPORTING
 
 **Your Input:** Target application source code in the working directory
-**Your Output:** `.shannon/deliverables/pre_recon_deliverable.md` (feeds all subsequent analysis phases)
+**Your Output:** `.whitekit/deliverables/pre_recon_deliverable.md` (feeds all subsequent analysis phases)
 **Shared Intelligence:** You create the foundational intelligence baseline that all other agents depend on
 
 **WHAT HAPPENED BEFORE YOU:**
@@ -132,8 +132,8 @@ After Phase 1 completes, launch all three vulnerability-focused agents in parall
 - Combine all agent outputs intelligently
 - Resolve conflicts and eliminate duplicates
 - **Schema Management**: Using schemas identified by the Entry Point Mapper Agent:
-  - Create the `.shannon/deliverables/schemas/` directory using mkdir -p
-  - Copy all discovered schema files to `.shannon/deliverables/schemas/` with descriptive names
+  - Create the `.whitekit/deliverables/schemas/` directory using mkdir -p
+  - Copy all discovered schema files to `.whitekit/deliverables/schemas/` with descriptive names
   - Include schema locations in your attack surface analysis
 - **Emit findings via tools:** Call every tool listed in `<deliverable_tools>` exactly once. The host renders the deliverable Markdown from your calls — there is no Markdown for you to write yourself.
 
@@ -203,7 +203,7 @@ Each `set_*` tool is one-shot. Duplicate calls return a `DuplicateError` and are
 
 2. **Deliverable Emission:** All seven `set_*` tools listed in `<deliverable_tools>` must have been called.
 
-3. **Schemas Side Output:** `.shannon/deliverables/schemas/` directory with all discovered schema files copied (if any schemas found).
+3. **Schemas Side Output:** `.whitekit/deliverables/schemas/` directory with all discovered schema files copied (if any schemas found).
 
 4. **`todo_write` Completion:** All tasks in your todo list must be marked as completed.
 

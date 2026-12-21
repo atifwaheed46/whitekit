@@ -22,20 +22,20 @@ import { runStep, spawnCaptured, surfaceOutput } from './ui.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const NPX_IMAGE_REPO = 'keygraph/shannon';
-const DEV_IMAGE = 'shannon-worker';
+const NPX_IMAGE_REPO = 'atifwaheed46/whitekit';
+const DEV_IMAGE = 'whitekit-worker';
 
 /** Docker label stamped on each worker container, mapping it back to its workspace so a single scan can be stopped by name. */
-const WORKSPACE_LABEL = 'shannon.workspace';
+const WORKSPACE_LABEL = 'whitekit.workspace';
 
 /** Docker label that joins a worker container to the Temporal workflow polling its unique task queue. */
-const TASK_QUEUE_LABEL = 'shannon.task-queue';
+const TASK_QUEUE_LABEL = 'whitekit.task-queue';
 
 /** Docker label carrying the workflow ID selected before the worker starts. */
-const WORKFLOW_ID_LABEL = 'shannon.workflow-id';
+const WORKFLOW_ID_LABEL = 'whitekit.workflow-id';
 
 /** Image/container protocol proving that the worker honors the preselected workflow ID. */
-const WORKER_PROTOCOL_LABEL = 'shannon.worker-protocol';
+const WORKER_PROTOCOL_LABEL = 'whitekit.worker-protocol';
 export const WORKFLOW_ID_PROTOCOL = 'workflow-id-v1';
 
 export function getWorkerImage(version: string): string {
@@ -92,7 +92,7 @@ function spawnQuiet(cmd: string, args: string[]): Promise<boolean> {
   });
 }
 
-const TEMPORAL_CONTAINER = 'shannon-temporal';
+const TEMPORAL_CONTAINER = 'whitekit-temporal';
 const TEMPORAL_ADDRESS = 'localhost:7233';
 
 /** Build `docker exec` args for a `temporal` CLI command run inside the Temporal container. */
@@ -153,7 +153,7 @@ async function ensureTemporalHealthy(spinner: SpinnerResult): Promise<void> {
 }
 
 const DEFAULT_RETENTION_HOURS = 168;
-const RETENTION_ENV = 'SHANNON_TEMPORAL_RETENTION';
+const RETENTION_ENV = 'WHITEKIT_TEMPORAL_RETENTION';
 const RETENTION_NAMESPACE = 'default';
 
 /**
@@ -270,7 +270,7 @@ export function ensureImage(version: string): void {
   }
 
   if (canBuildImage()) {
-    console.log('Shannon image not found, building...');
+    console.log('Whitekit image not found, building...');
     buildImage(false, version);
   } else {
     console.log(`Pulling ${image}...`);
@@ -280,7 +280,7 @@ export function ensureImage(version: string): void {
       fail(
         `Failed to pull ${image}`,
         'The image may not be available for your platform yet.',
-        'Check https://hub.docker.com/r/keygraph/shannon for available tags.',
+        'Check https://hub.docker.com/r/atifwaheed46/whitekit for available tags.',
       );
     }
     pruneOldImages(version);
@@ -299,8 +299,8 @@ function ensureWorkerImageProtocol(image: string): void {
   ]);
   if (protocol === WORKFLOW_ID_PROTOCOL) return;
 
-  const hint = canBuildImage() ? 'Run ./shannon build, then retry.' : 'Reinstall this Shannon version, then retry.';
-  fail('The Shannon worker image is incompatible with this CLI.', hint);
+  const hint = canBuildImage() ? 'Run ./whitekit build, then retry.' : 'Reinstall this Whitekit version, then retry.';
+  fail('The Whitekit worker image is incompatible with this CLI.', hint);
 }
 
 /**
@@ -339,7 +339,7 @@ function isLoopbackIp(ip: string): boolean {
 
 function shouldSkipHostsIp(ip: string): boolean {
   if (ip === '0.0.0.0' || ip === '255.255.255.255') return true;
-  // Cloud metadata range — consistent with Shannon's SSRF guard
+  // Cloud metadata range — consistent with Whitekit's SSRF guard
   if (ip.startsWith('169.254.')) return true;
   const lower = ip.toLowerCase();
   if (lower.startsWith('fe80:') || lower.startsWith('ff')) return true;
@@ -360,7 +360,7 @@ function shouldSkipHostsName(name: string, hostname: string): boolean {
  * `host-gateway` so they target the host's loopback instead of the container's.
  */
 function forwardEtcHostsFlags(): string[] {
-  if (!envBool('SHANNON_FORWARD_HOSTS', true)) return [];
+  if (!envBool('WHITEKIT_FORWARD_HOSTS', true)) return [];
 
   let content: string;
   try {
@@ -428,7 +428,7 @@ export function spawnWorker(opts: WorkerOptions): ChildProcess {
   if (!opts.keepContainer) {
     args.push('--rm');
   }
-  args.push('--name', opts.containerName, '--network', 'shannon-net');
+  args.push('--name', opts.containerName, '--network', 'whitekit-net');
 
   // Keep the launch identity on the container before session.json exists. The fixed workflow
   // ID lets stop verify the pre-registration window without trusting visibility timing.
@@ -449,7 +449,7 @@ export function spawnWorker(opts: WorkerOptions): ChildProcess {
 
   // UID remapping for Linux bind mounts
   if (os.platform() === 'linux' && process.getuid && process.getgid) {
-    args.push('-e', `SHANNON_HOST_UID=${process.getuid()}`, '-e', `SHANNON_HOST_GID=${process.getgid()}`);
+    args.push('-e', `WHITEKIT_HOST_UID=${process.getuid()}`, '-e', `WHITEKIT_HOST_GID=${process.getgid()}`);
   }
 
   // Volume mounts
@@ -463,12 +463,12 @@ export function spawnWorker(opts: WorkerOptions): ChildProcess {
     args.push('-v', `${pointer.hostPath}:${pointer.containerPath}:ro`);
   }
 
-  // Writable overlays: shadow .shannon/ and .playwright/ inside the :ro repo with workspace-backed
+  // Writable overlays: shadow .whitekit/ and .playwright/ inside the :ro repo with workspace-backed
   // dirs, nested under the run's INTERNAL_DIR. Container paths are unchanged.
   const internalPath = path.join(opts.workspacesDir, opts.workspace, INTERNAL_DIR);
-  args.push('-v', `${path.join(internalPath, 'deliverables')}:${opts.repo.containerPath}/.shannon/deliverables`);
-  args.push('-v', `${path.join(internalPath, 'scratchpad')}:${opts.repo.containerPath}/.shannon/scratchpad`);
-  args.push('-v', `${path.join(internalPath, '.playwright-cli')}:${opts.repo.containerPath}/.shannon/.playwright-cli`);
+  args.push('-v', `${path.join(internalPath, 'deliverables')}:${opts.repo.containerPath}/.whitekit/deliverables`);
+  args.push('-v', `${path.join(internalPath, 'scratchpad')}:${opts.repo.containerPath}/.whitekit/scratchpad`);
+  args.push('-v', `${path.join(internalPath, '.playwright-cli')}:${opts.repo.containerPath}/.whitekit/.playwright-cli`);
   args.push('-v', `${path.join(internalPath, '.playwright')}:${opts.repo.containerPath}/.playwright`);
 
   // Local mode: mount prompts for live editing
@@ -537,7 +537,7 @@ export function spawnWorker(opts: WorkerOptions): ChildProcess {
 }
 
 /** `docker ps --filter` args matching every running worker container. */
-export const WORKER_FILTER: readonly string[] = ['--filter', 'name=shannon-worker-'];
+export const WORKER_FILTER: readonly string[] = ['--filter', 'name=whitekit-worker-'];
 
 /** Result of a command-backed query whose unavailable state must not be mistaken for an empty result. */
 export type CommandQueryResult<T> = { kind: 'ok'; value: T } | { kind: 'unavailable' };
@@ -623,7 +623,7 @@ export function runningScanContainersChecked(
 }
 
 /**
- * Workspace names of every running worker container, read from the shannon.workspace
+ * Workspace names of every running worker container, read from the whitekit.workspace
  * label each scan is stamped with at spawn. The checked form preserves Docker query
  * failures so lifecycle commands do not mistake an unavailable daemon for an empty list.
  */
@@ -666,7 +666,7 @@ export async function stopInfra(clean: boolean): Promise<void> {
 }
 
 /**
- * Remove old keygraph/shannon images that don't match the current version.
+ * Remove old atifwaheed46/whitekit images that don't match the current version.
  */
 function pruneOldImages(currentVersion: string): void {
   const output = runOutput('docker', ['images', NPX_IMAGE_REPO, '--format', '{{.Tag}}']);

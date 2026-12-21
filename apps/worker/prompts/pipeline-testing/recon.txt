@@ -4,7 +4,7 @@
 
 Exercise the same collector tools as a normal run, using placeholder data. Do not map the application.
 
-**Your Output:** `.shannon/deliverables/recon_deliverable.md` (comprehensive attack surface map)
+**Your Output:** `.whitekit/deliverables/recon_deliverable.md` (comprehensive attack surface map)
 
 Call each tool exactly once, in this order. Fill every required text field with `Pipeline testing placeholder` and pass an empty array wherever a list is accepted:
 1. `set_executive_summary`

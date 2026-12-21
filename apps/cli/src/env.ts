@@ -2,7 +2,7 @@
  * Environment variable loading and credential validation.
  *
  * Local mode: loads ./.env via dotenv.
- * NPX mode: fills gaps from ~/.shannon/config.toml (no .env).
+ * NPX mode: fills gaps from ~/.whitekit/config.toml (no .env).
  */
 
 import fs from 'node:fs';
@@ -26,15 +26,15 @@ import { AGENT_TIMEOUT_ENV, MAX_CONCURRENCY_ENV } from './run-limits.js';
 /**
  * Variables forwarded to every worker container regardless of provider. Each is
  * forwarded only when set, so an unused one never appears in the container.
- * SHANNON_AI_API_KEY rides along because it is provider-neutral.
+ * WHITEKIT_AI_API_KEY rides along because it is provider-neutral.
  */
 const COMMON_FORWARD_VARS = [
-  'SHANNON_AI_MODEL',
-  'SHANNON_AI_BASE_URL',
+  'WHITEKIT_AI_MODEL',
+  'WHITEKIT_AI_BASE_URL',
   // Opt-in debug flag: when set, the worker persists a bounded, sanitized snippet of a failed
   // provider turn's raw error message to error.log. Off by default; provider prose stays out of
   // durable state unless an operator deliberately enables it for a diagnosis.
-  'SHANNON_DEBUG_PROVIDER_ERRORS',
+  'WHITEKIT_DEBUG_PROVIDER_ERRORS',
   GENERIC_API_KEY_ENV,
   MAX_CONCURRENCY_ENV,
   AGENT_TIMEOUT_ENV,
@@ -43,7 +43,7 @@ const COMMON_FORWARD_VARS = [
 /**
  * Credential variables for one provider. Only the selected provider's entries are
  * forwarded, so a key for an unused provider never enters the scan container. An
- * uncurated provider has none — it relies on the common SHANNON_AI_API_KEY.
+ * uncurated provider has none — it relies on the common WHITEKIT_AI_API_KEY.
  */
 function providerForwardVars(providerId: string): readonly string[] {
   if (!isCuratedProvider(providerId)) return [];
@@ -59,7 +59,7 @@ export function envBool(name: string, defaultValue: boolean): boolean {
   return defaultValue;
 }
 
-const USE_PI_AUTH_ENV = 'SHANNON_USE_PI_AUTH';
+const USE_PI_AUTH_ENV = 'WHITEKIT_USE_PI_AUTH';
 
 /** Where the host's auth.json is mounted: pi's standard location (worker HOME is /tmp), read natively. */
 export const PI_AUTH_CONTAINER_PATH = '/tmp/.pi/agent/auth.json';
@@ -81,7 +81,7 @@ export function shouldUsePiAuth(): boolean {
 /**
  * Load credentials into process.env.
  * Local mode: loads ./.env via dotenv.
- * NPX mode: fills gaps from ~/.shannon/config.toml.
+ * NPX mode: fills gaps from ~/.whitekit/config.toml.
  * Exported env vars always take precedence in both modes.
  */
 export function loadEnv(): void {
@@ -98,7 +98,7 @@ export function loadEnv(): void {
  * stay out of the `docker run` argv; docker inherits them from this process's env.
  */
 export function buildEnvFlags(): string[] {
-  const flags: string[] = ['-e', 'TEMPORAL_ADDRESS=shannon-temporal:7233'];
+  const flags: string[] = ['-e', 'TEMPORAL_ADDRESS=whitekit-temporal:7233'];
 
   const spec = resolveModelSpec();
   const providerVars = typeof spec === 'string' ? [] : providerForwardVars(spec.providerId);
@@ -147,9 +147,9 @@ function configuredProviders(): CuratedProviderId[] {
   return CURATED_PROVIDERS.filter((providerId) => hasNamedCredential(providerId));
 }
 
-/** Whether SHANNON_AI_MODEL was set by the user, rather than falling back to the default. */
+/** Whether WHITEKIT_AI_MODEL was set by the user, rather than falling back to the default. */
 function modelExplicitlySelected(): boolean {
-  return Boolean(process.env.SHANNON_AI_MODEL?.trim());
+  return Boolean(process.env.WHITEKIT_AI_MODEL?.trim());
 }
 
 /**
@@ -163,19 +163,19 @@ function describeMissingCredential(providerId: string): string {
     const hint =
       getMode() === 'local'
         ? `Set ${requirement} in .env or export it.`
-        : `Export the variables or run 'npx @keygraph/shannon setup'.`;
+        : `Export the variables or run 'npx whitekit setup'.`;
     return `No credentials found for provider "${providerId}". ${hint}`;
   }
 
   const [provider] = configuredProviders();
   if (provider) {
-    return `A credential for "${provider}" is set, but no model is selected. Set SHANNON_AI_MODEL=${provider}:<model-id> to use it.`;
+    return `A credential for "${provider}" is set, but no model is selected. Set WHITEKIT_AI_MODEL=${provider}:<model-id> to use it.`;
   }
 
   const hint =
     getMode() === 'local'
       ? 'Set a provider API key in .env (for example ANTHROPIC_API_KEY).'
-      : "Run 'npx @keygraph/shannon setup' to get started.";
+      : "Run 'npx whitekit setup' to get started.";
   return `No credentials configured. ${hint}`;
 }
 
@@ -208,7 +208,7 @@ export function validateCredentials(): CredentialValidation {
   }
 
   // 3. Exactly one provider may be configured. Several complete credentials make
-  //    the scan's provider depend on SHANNON_AI_MODEL alone, which is too easy to
+  //    the scan's provider depend on WHITEKIT_AI_MODEL alone, which is too easy to
   //    misread as "both are in play" and too easy to redirect by editing one line.
   const configured = configuredProviders();
   if (configured.length > 1) {
@@ -221,12 +221,12 @@ export function validateCredentials(): CredentialValidation {
     const dropHint =
       getMode() === 'local'
         ? 'remove them from .env or unset them in your shell:'
-        : "unset them in your shell, or reconfigure with 'npx @keygraph/shannon setup':";
+        : "unset them in your shell, or reconfigure with 'npx whitekit setup':";
 
     const lines = [`Credentials for more than one provider are set: ${list}.`];
     if (extraVars.length > 0) {
       lines.push(
-        `Shannon runs one provider per scan, selected by SHANNON_AI_MODEL ("${spec.providerId}:...").`,
+        `Whitekit runs one provider per scan, selected by WHITEKIT_AI_MODEL ("${spec.providerId}:...").`,
         `Keep ${spec.providerId} and drop the rest — ${dropHint}`,
         `  unset ${extraVars.join(' ')}`,
       );

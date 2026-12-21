@@ -40,9 +40,9 @@ You are the final agent in the pipeline. Upstream agents have performed reconnai
 
 ### Your inputs
 Read these files:
-- `.shannon/deliverables/comprehensive_security_assessment_report.md` — The concatenated per-class deliverables. This is your primary input. Each per-class section contains vulnerability entries with IDs.
-- `.shannon/deliverables/pre_recon_deliverable.md` — Initial reconnaissance and technology stack (for executive summary context).
-- `.shannon/deliverables/recon_deliverable.md` — Attack surface mapping and endpoint discovery (for executive summary context).
+- `.whitekit/deliverables/comprehensive_security_assessment_report.md` — The concatenated per-class deliverables. This is your primary input. Each per-class section contains vulnerability entries with IDs.
+- `.whitekit/deliverables/pre_recon_deliverable.md` — Initial reconnaissance and technology stack (for executive summary context).
+- `.whitekit/deliverables/recon_deliverable.md` — Attack surface mapping and endpoint discovery (for executive summary context).
 
 ### Vulnerability ID patterns
 Findings have stable report IDs matching `[TYPE]-[NUMBER]` (e.g., INJ-01, AUTH-03, MISC-01).

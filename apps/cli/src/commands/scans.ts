@@ -1,7 +1,7 @@
 /**
- * `shannon scans` command — list scans, running and completed, and where each report lives.
+ * `whitekit scans` command — list scans, running and completed, and where each report lives.
  *
- * Running scans come from Docker: every worker container is stamped with the shannon.workspace
+ * Running scans come from Docker: every worker container is stamped with the whitekit.workspace
  * label, so `runningScanWorkspaces()` is the authoritative live-scan list (shared with `stop`).
  * A scan counts as completed once it has produced a report; the report can live in any of a few
  * locations depending on the version that ran it, so `findReport` probes them in order and the
@@ -13,7 +13,7 @@
  * Running scans are listed first, then completed newest-first. Human-readable by default; `--json`
  * emits the same rows as raw machine values on stdout.
  *
- * The completed list is filesystem-only (local ./workspaces/ or npx ~/.shannon/workspaces/ via
+ * The completed list is filesystem-only (local ./workspaces/ or npx ~/.whitekit/workspaces/ via
  * getWorkspacesDir); the running list needs Docker but degrades to empty when the daemon is down,
  * which is the correct answer (no scan can be running then).
  */

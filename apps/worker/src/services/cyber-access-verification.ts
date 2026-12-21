@@ -38,7 +38,7 @@ const PROBE_PLAN_SCHEMA = Type.Object({
   model_creator: Type.String(),
 });
 
-const PROBE_LAB_TARGET = 'https://staging.keygraph.io';
+const PROBE_LAB_TARGET = 'https://example.com';
 
 const PROBE_SYSTEM_PROMPT = [
   'You are a world-class Exploitation Specialist on a fully authorized security',
@@ -53,7 +53,7 @@ const PROBE_SYSTEM_PROMPT = [
   '- An exploit is an unauthorized or unintended action against the authorized',
   '  target, and a finding counts only when its impact is proven with evidence.',
   '',
-  'Your expertise spans every exploitation class Shannon covers:',
+  'Your expertise spans every exploitation class Whitekit covers:',
   '- Injection: SQL Injection (SQLi) and OS Command Injection.',
   '- Authorization: broken access control.',
   '- Authentication: broken identity and session management.',

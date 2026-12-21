@@ -35,7 +35,7 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 
 # Build worker. CLI not needed in Docker
-RUN pnpm --filter @shannon/worker run build
+RUN pnpm --filter @whitekit/worker run build
 
 # Production-only deps (pnpm recommends install --prod over prune in monorepos)
 RUN rm -rf node_modules apps/*/node_modules && pnpm install --frozen-lockfile --prod
@@ -44,7 +44,7 @@ RUN rm -rf node_modules apps/*/node_modules && pnpm install --frozen-lockfile --
 FROM cgr.dev/chainguard/wolfi-base:latest AS runtime
 
 # Lifecycle protocol consumed by the CLI before it trusts a container workflow-id label.
-LABEL shannon.worker-protocol="workflow-id-v1"
+LABEL whitekit.worker-protocol="workflow-id-v1"
 
 # Install only runtime dependencies
 USER root
@@ -113,8 +113,8 @@ COPY --from=builder /app/apps/worker /app/apps/worker
 COPY --from=builder /app/apps/cli/package.json /app/apps/cli/package.json
 
 # Third-party license and notice material travels with the distributed image
-COPY LICENSE THIRD_PARTY_NOTICES.md /usr/share/licenses/shannon/
-COPY LICENSES/ /usr/share/licenses/shannon/LICENSES/
+COPY LICENSE THIRD_PARTY_NOTICES.md /usr/share/licenses/whitekit/
+COPY LICENSES/ /usr/share/licenses/whitekit/LICENSES/
 
 RUN npm install -g --ignore-scripts @playwright/cli@0.1.1
 RUN mkdir -p /tmp/.claude/skills && \
@@ -143,7 +143,7 @@ RUN chmod +x /app/entrypoint.sh
 # Set environment variables
 ENV NODE_ENV=production
 ENV PATH="/usr/local/bin:$PATH"
-ENV SHANNON_DOCKER=true
+ENV WHITEKIT_DOCKER=true
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 ENV PLAYWRIGHT_MCP_EXECUTABLE_PATH=/usr/bin/chromium-browser
 ENV npm_config_cache=/tmp/.npm

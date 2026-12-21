@@ -18,7 +18,7 @@
  *
  * NOTE: pi recommends keeping this at 0, since SDK-level retries consume
  * out-of-usage-limit responses before pi's classifier can mark them terminal.
- * Shannon accepts that trade for the transport-fault coverage. A two-minute
+ * Whitekit accepts that trade for the transport-fault coverage. A two-minute
  * delay cap lets short server-directed recovery remain in the current session;
  * longer delays return to Temporal's bounded activity retry policy.
  */

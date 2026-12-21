@@ -101,7 +101,7 @@ export const SAFE_WORKFLOW_FAILURE_MESSAGES: Readonly<Record<WorkflowFailureType
 /** A type earns a hint only when the reader has a next step to take. */
 export const WORKFLOW_FAILURE_HINTS: Readonly<Partial<Record<WorkflowFailureType, string>>> = Object.freeze({
   AuthenticationError: "Verify the selected provider's API key is valid and not expired.",
-  ModelNotFoundError: 'Check SHANNON_AI_MODEL against pi.dev/models, or supply the model with --models-config.',
+  ModelNotFoundError: 'Check WHITEKIT_AI_MODEL against pi.dev/models, or supply the model with --models-config.',
   ModelConfigError: 'Check the --models-config file parses and matches pi’s models.json schema.',
   ConfigurationError: 'Check your CONFIG file path and contents.',
   GitError: 'Check repository path and git state.',
@@ -113,7 +113,7 @@ export const WORKFLOW_FAILURE_HINTS: Readonly<Partial<Record<WorkflowFailureType
   IncompatibleWorkspaceError: 'start a new scan with a different -w name.',
   CorruptedSessionError: "start a new scan with a different -w name. This workspace's files are left untouched.",
   DurableStateConflictError: 'start a new scan with a different -w name.',
-  WorkspaceNotFoundError: 'check the -w name against: shannon scans',
+  WorkspaceNotFoundError: 'check the -w name against: whitekit scans',
   NoCheckpointsError: 'start a new scan with a different -w name.',
   URLMismatchError: 'check -u, or start a new scan with a different -w name.',
   OpenAiCyberAccessError:
@@ -121,9 +121,9 @@ export const WORKFLOW_FAILURE_HINTS: Readonly<Partial<Record<WorkflowFailureType
   AnthropicCyberAccessError:
     'Your Anthropic organization must complete cyber verification. See https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet, then retry. Or use the claude-sonnet-4-6 model instead.',
   XaiCyberAccessError:
-    'xAI does not currently offer a cyber verification program like Anthropic and OpenAI, so there is no access to apply for. Select another model with SHANNON_AI_MODEL.',
+    'xAI does not currently offer a cyber verification program like Anthropic and OpenAI, so there is no access to apply for. Select another model with WHITEKIT_AI_MODEL.',
   CyberAccessUnverifiedError:
-    'Check the OpenAI credential and endpoint, then retry. If SHANNON_AI_BASE_URL is set, that endpoint must forward the access_programs request field to OpenAI.',
+    'Check the OpenAI credential and endpoint, then retry. If WHITEKIT_AI_BASE_URL is set, that endpoint must forward the access_programs request field to OpenAI.',
   TransientError: 're-run the same -w to retry from the last checkpoint.',
 });
 

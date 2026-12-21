@@ -1,7 +1,7 @@
 /**
  * Per-command help text.
  *
- * `shannon <command> --help`, `shannon <command> -h`, and `shannon help <command>`
+ * `whitekit <command> --help`, `whitekit <command> -h`, and `whitekit help <command>`
  * all render the matching command's usage, so a user can discover a command's
  * flags without scanning the global help. The global help lives in index.ts.
  */

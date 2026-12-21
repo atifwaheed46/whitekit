@@ -1,5 +1,5 @@
 /**
- * `shannon logs` command — tail a scan's live log.
+ * `whitekit logs` command — tail a scan's live log.
  *
  * The log file is streamed for its content and ends the tail on its own terminal marker
  * (`Scan COMPLETED/PARTIAL/FAILED/CANCELLED`) or Ctrl-C. Temporal's workflow status is a backstop
@@ -118,8 +118,8 @@ export function resolveLogFile(workspaceId: string): string {
     if (fs.existsSync(resumePath)) return resumePath;
   }
 
-  // 3. Named workspace ID (e.g. workspace_shannon-123)
-  const namedBase = workspaceId.replace(/_shannon-\d+$/, '');
+  // 3. Named workspace ID (e.g. workspace_whitekit-123)
+  const namedBase = workspaceId.replace(/_whitekit-\d+$/, '');
   if (namedBase !== workspaceId) {
     const namedPath = resolveRunFile(path.join(workspacesDir, namedBase), 'workflow.log');
     if (fs.existsSync(namedPath)) return namedPath;
@@ -254,7 +254,7 @@ export function tailUntilComplete(logFile: string, opts: TailOptions = {}): Prom
   });
 }
 
-/** The `.shannon/agents/` directory that sits beside a scan's combined workflow.log. */
+/** The `.whitekit/agents/` directory that sits beside a scan's combined workflow.log. */
 function agentsDirFor(logFile: string): string {
   return path.join(path.dirname(logFile), 'agents');
 }

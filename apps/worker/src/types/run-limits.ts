@@ -9,8 +9,8 @@
  * Mirrored by apps/cli/src/run-limits.ts; keep the two in sync.
  */
 
-export const MAX_CONCURRENCY_ENV = 'SHANNON_MAX_CONCURRENCY';
-export const AGENT_TIMEOUT_ENV = 'SHANNON_AGENT_TIMEOUT_HOURS';
+export const MAX_CONCURRENCY_ENV = 'WHITEKIT_MAX_CONCURRENCY';
+export const AGENT_TIMEOUT_ENV = 'WHITEKIT_AGENT_TIMEOUT_HOURS';
 
 /** The five class lanes plus the miscellaneous lane. */
 export const PIPELINE_LANE_COUNT = 6;

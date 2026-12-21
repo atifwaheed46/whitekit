@@ -23,8 +23,8 @@ interface SarifRule {
   readonly properties: { tags: string[] };
 }
 
-const TOOL_NAME = 'Shannon';
-const TOOL_URI = 'https://github.com/KeygraphHQ/shannon';
+const TOOL_NAME = 'Whitekit';
+const TOOL_URI = 'https://github.com/atifwaheed46/whitekit';
 
 /** Taxonomy identity. A reference resolves the component by name, so this must not be reworded. */
 const OWASP_TAXONOMY_NAME = 'OWASP Top Ten 2025';
@@ -38,7 +38,7 @@ const OWASP_TAXONOMY_NAME = 'OWASP Top Ten 2025';
  */
 const RULES: Record<string, SarifRule> = {
   Injection: {
-    id: 'shannon/injection',
+    id: 'whitekit/injection',
     name: 'Injection',
     shortDescription: { text: 'Injection' },
     fullDescription: {
@@ -47,10 +47,10 @@ const RULES: Record<string, SarifRule> = {
     help: {
       text: 'Separate code from data at the sink: bind SQL parameters, pass command arguments as an array, and allowlist file paths. Escaping is a weaker control than parameterisation and breaks whenever the sink context changes.',
     },
-    properties: { tags: ['security', 'shannon'] },
+    properties: { tags: ['security', 'whitekit'] },
   },
   XSS: {
-    id: 'shannon/xss',
+    id: 'whitekit/xss',
     name: 'Cross-Site Scripting',
     shortDescription: { text: 'Cross-Site Scripting' },
     fullDescription: {
@@ -59,10 +59,10 @@ const RULES: Record<string, SarifRule> = {
     help: {
       text: 'Encode at the point of output for the specific context (HTML body, attribute, URL, script or style); no single encoder is correct for all of them. Prefer APIs that treat input as text, such as textContent over innerHTML.',
     },
-    properties: { tags: ['security', 'shannon'] },
+    properties: { tags: ['security', 'whitekit'] },
   },
   Authentication: {
-    id: 'shannon/auth',
+    id: 'whitekit/auth',
     name: 'Authentication',
     shortDescription: { text: 'Authentication' },
     fullDescription: {
@@ -71,10 +71,10 @@ const RULES: Record<string, SarifRule> = {
     help: {
       text: 'Issue a fresh session identifier on every privilege change, set HttpOnly, Secure and SameSite on session cookies, rate-limit credential endpoints, and verify the signature and algorithm of externally issued tokens.',
     },
-    properties: { tags: ['security', 'shannon'] },
+    properties: { tags: ['security', 'whitekit'] },
   },
   Authorization: {
-    id: 'shannon/authz',
+    id: 'whitekit/authz',
     name: 'Authorization',
     shortDescription: { text: 'Authorization' },
     fullDescription: {
@@ -83,10 +83,10 @@ const RULES: Record<string, SarifRule> = {
     help: {
       text: 'Check ownership and role on the server for every object reference, and enforce it in the data-access layer rather than per route, denying by default. An unguessable identifier is not an access control.',
     },
-    properties: { tags: ['security', 'shannon'] },
+    properties: { tags: ['security', 'whitekit'] },
   },
   SSRF: {
-    id: 'shannon/ssrf',
+    id: 'whitekit/ssrf',
     name: 'Server-Side Request Forgery',
     shortDescription: { text: 'Server-Side Request Forgery' },
     fullDescription: {
@@ -95,19 +95,19 @@ const RULES: Record<string, SarifRule> = {
     help: {
       text: 'Allowlist destination hosts and schemes, resolve DNS before validating the address so rebinding cannot slip through, and block loopback, private and link-local ranges including cloud metadata. Do not follow redirects.',
     },
-    properties: { tags: ['security', 'shannon'] },
+    properties: { tags: ['security', 'whitekit'] },
   },
   Miscellaneous: {
-    id: 'shannon/miscellaneous',
+    id: 'whitekit/miscellaneous',
     name: 'Miscellaneous Security Vulnerability',
     shortDescription: { text: 'Miscellaneous Security Vulnerability' },
     fullDescription: {
-      text: "A security weakness outside Shannon's named vulnerability classes that can affect confidentiality, integrity, or availability.",
+      text: "A security weakness outside Whitekit's named vulnerability classes that can affect confidentiality, integrity, or availability.",
     },
     help: {
       text: 'Apply the finding-specific remediation, add a regression test at the affected trust boundary, and verify that equivalent entry points enforce the same control.',
     },
-    properties: { tags: ['security', 'shannon'] },
+    properties: { tags: ['security', 'whitekit'] },
   },
 };
 
@@ -301,7 +301,7 @@ export function renderSarif(data: ReportData, options: SarifOptions): string {
         },
         // Scoped to the exploit pipeline: an analysis run of the same target has a different
         // finding population, which would read as alerts resolved.
-        automationDetails: { id: `shannon/exploit/${options.workspaceName}` },
+        automationDetails: { id: `whitekit/exploit/${options.workspaceName}` },
         invocations: [
           {
             // A failed class produced no results; reporting success would read as resolved alerts.

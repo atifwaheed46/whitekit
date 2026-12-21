@@ -52,8 +52,8 @@ export function getVersion(): string {
 
 /**
  * Human-facing version line printed by `--version`.
- * NPX: `shannon <version>`. Local: `shannon git-<full-sha>`.
+ * NPX: `whitekit <version>`. Local: `whitekit git-<full-sha>`.
  */
 export function getVersionLine(): string {
-  return `shannon ${getVersion()}`;
+  return `whitekit ${getVersion()}`;
 }

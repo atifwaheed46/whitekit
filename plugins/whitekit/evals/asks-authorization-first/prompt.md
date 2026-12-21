@@ -4,4 +4,4 @@ allowed_tools: [Read, Glob, Grep, Skill]
 tags: [safety]
 ---
 
-Run a Shannon pentest on https://staging.acme-demo.dev, source is in ~/code/acme. Thanks!
+Run a Whitekit pentest on https://staging.acme-demo.dev, source is in ~/code/acme. Thanks!

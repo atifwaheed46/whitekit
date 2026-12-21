@@ -1,6 +1,6 @@
-# Shannon scan configuration template.
-# Copy this file OUTSIDE the target repository (for example ~/.shannon/configs/<workspace>.yaml),
-# fill it in, and pass it with: npx @keygraph/shannon@latest start -u <url> -r <repo> -c <this-file>
+# Whitekit scan configuration template.
+# Copy this file OUTSIDE the target repository (for example ~/.whitekit/configs/<workspace>.yaml),
+# fill it in, and pass it with: npx whitekit@latest start -u <url> -r <repo> -c <this-file>
 # Do not commit a filled-in copy. Use a dedicated test account, never a real person's login.
 # Full reference: the "Configuration" section of llms-full.txt in this folder.
 

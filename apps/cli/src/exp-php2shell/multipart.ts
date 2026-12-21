@@ -23,7 +23,7 @@ export interface MultipartBody {
 
 /** A multipart boundary token that cannot collide with the ASCII field data below. */
 function freshBoundary(): string {
-  return `----shannonPhp2shellProbe${randomBytes(16).toString('hex')}`;
+  return `----whitekitPhp2shellProbe${randomBytes(16).toString('hex')}`;
 }
 
 /** A single benign field with a proper Content-Disposition. The baseline a healthy worker answers. */

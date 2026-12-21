@@ -63,7 +63,7 @@ export interface SafeProviderTurnDetails {
   /** Names of tool calls the model was emitting when the turn errored (own allowlist). */
   readonly toolCallsInFlight: readonly string[];
   readonly errorMessageLength: number;
-  /** Present only when SHANNON_DEBUG_PROVIDER_ERRORS is set: a bounded, sanitized error snippet. */
+  /** Present only when WHITEKIT_DEBUG_PROVIDER_ERRORS is set: a bounded, sanitized error snippet. */
   readonly errorMessageSnippet?: string;
   readonly diagnostics?: readonly SafeDiagnostic[];
   readonly providerCategory: ProviderFailureCategory;
@@ -72,7 +72,7 @@ export interface SafeProviderTurnDetails {
 
 /** Whether the operator opted into persisting a bounded snippet of raw provider error text. */
 function debugProviderErrorsEnabled(): boolean {
-  return process.env.SHANNON_DEBUG_PROVIDER_ERRORS === '1' || process.env.SHANNON_DEBUG_PROVIDER_ERRORS === 'true';
+  return process.env.WHITEKIT_DEBUG_PROVIDER_ERRORS === '1' || process.env.WHITEKIT_DEBUG_PROVIDER_ERRORS === 'true';
 }
 
 /** Collapse whitespace, strip control characters, and truncate. A debug-only view of error prose. */

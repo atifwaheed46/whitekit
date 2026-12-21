@@ -101,7 +101,7 @@ export interface PipelineInput {
 
   // Config fields — serializable, flow through to ActivityInput → getOrCreateContainer()
   configYAML?: string; // Raw YAML string (parsed in activity, not workflow — workflow sandbox can't use Node.js)
-  deliverablesSubdir?: string; // Override deliverables path (default: '.shannon/deliverables')
+  deliverablesSubdir?: string; // Override deliverables path (default: '.whitekit/deliverables')
   auditDir?: string; // Override audit log directory (default: './workspaces')
   promptDir?: string; // Override prompt template directory
   agenticSast?: AgenticSastInput;

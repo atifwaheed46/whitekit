@@ -63,7 +63,7 @@ function isLoopbackAddress(address: string): boolean {
 }
 
 // 169.254.0.0/16 hosts the cloud metadata service. RFC1918 and loopback are
-// intentionally allowed — scanning local targets is a supported Shannon use case.
+// intentionally allowed — scanning local targets is a supported Whitekit use case.
 const metadataBlockList = new net.BlockList();
 metadataBlockList.addSubnet('169.254.0.0', 16, 'ipv4');
 
@@ -161,10 +161,10 @@ async function validateConfig(configPath: string, logger: ActivityLogger): Promi
 
 // === code_path Existence Validation ===
 
-// .shannon/ holds this scan's own internal bookkeeping (deliverables, logs, checkpoints), not
+// .whitekit/ holds this scan's own internal bookkeeping (deliverables, logs, checkpoints), not
 // source the operator meant to scope. Without this exclusion, a code_path rule could match a
-// path Shannon itself created rather than a real entry in the target repo.
-const CODE_PATH_IGNORE = ['.git', '.shannon'];
+// path Whitekit itself created rather than a real entry in the target repo.
+const CODE_PATH_IGNORE = ['.git', '.whitekit'];
 
 async function patternMatchesAny(repoPath: string, pattern: string): Promise<boolean> {
   const stream = glob.globbyStream(pattern, {
@@ -351,7 +351,7 @@ async function validateCredentials(logger: ActivityLogger): Promise<Result<void,
   const modelRuntime = await createModelRuntime(spec.providerId, credentials.apiKey);
 
   // A model config that fails to parse or compose leaves pi with an empty or fallback
-  // provider, which would surface below as "model not found" and blame SHANNON_AI_MODEL
+  // provider, which would surface below as "model not found" and blame WHITEKIT_AI_MODEL
   // for the file's fault. Report the real cause first.
   const modelsConfig = modelsConfigPath();
   if (modelsConfig) {
@@ -374,7 +374,7 @@ async function validateCredentials(logger: ActivityLogger): Promise<Result<void,
   if (!baseModel) {
     return err(
       new PentestError(
-        `Model not found in pi registry: provider="${spec.providerId}" model="${spec.modelId}". Check SHANNON_AI_MODEL — browse valid providers and models at ${PI_CATALOG_URL}. A model the catalogue does not carry can be defined in a model config passed with --models-config.`,
+        `Model not found in pi registry: provider="${spec.providerId}" model="${spec.modelId}". Check WHITEKIT_AI_MODEL — browse valid providers and models at ${PI_CATALOG_URL}. A model the catalogue does not carry can be defined in a model config passed with --models-config.`,
         'config',
         false,
         { providerId: spec.providerId, modelId: spec.modelId },

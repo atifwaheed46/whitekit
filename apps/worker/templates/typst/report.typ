@@ -15,9 +15,9 @@
 #let coverage = data.at("coverage", default: (status: "complete", limitations: ()))
 #let assessment-status = if coverage.status == "partial" { "Completed with limitations" } else { "Complete" }
 
-#let tester-override = sys.inputs.at("tester", default: "Shannon")
-#let brand = sys.inputs.at("brand", default: "Shannon | AI Pentester by Keygraph")
-#let keygraph-url = "https://keygraph.io/?utm_source=shannon&utm_medium=product&utm_campaign=shannon_oss_2026q4&utm_content=pdf_report"
+#let tester-override = sys.inputs.at("tester", default: "Whitekit")
+#let brand = sys.inputs.at("brand", default: "Whitekit | AI Pentester by Whitekit")
+#let whitekit-url = "https://github.com/atifwaheed46/whitekit/?utm_source=whitekit&utm_medium=product&utm_campaign=whitekit_oss_2026q4&utm_content=pdf_report"
 
 // ---------- Palette ---------------------------------------------------------
 // Kept distinct so Critical / High are not confused under monitor gamma.
@@ -223,12 +223,12 @@
   #set align(left)
   #let brand-parts = brand.split("|").map(p => p.trim())
 
-  // Header: the Keygraph wordmark (about 5:1, sized by height) and the
+  // Header: the Whitekit wordmark (about 5:1, sized by height) and the
   // classification as an outlined tag, over a hair rule.
   #grid(
     columns: (1fr, auto),
     align: (left + horizon, right + horizon),
-    link(keygraph-url, image("/assets/keygraph-logo.png", height: 0.45cm)),
+    link(whitekit-url, image("/assets/whitekit-logo.png", height: 0.45cm)),
     box(
       stroke: 0.8pt + ink,
       radius: 1.5pt,
@@ -267,7 +267,7 @@
       spacing: 4pt,
       text(size: 9.5pt)[#tester-override],
       ..(if brand-parts.len() > 1 {
-        (link(keygraph-url, text(size: 8pt, fill: muted)[#brand-parts.slice(1).join(" ")]),)
+        (link(whitekit-url, text(size: 8pt, fill: muted)[#brand-parts.slice(1).join(" ")]),)
       } else { () }),
     )),
   )

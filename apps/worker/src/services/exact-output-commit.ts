@@ -171,7 +171,7 @@ async function commitExactFilesWithTemporaryIndex(
 ): Promise<{ commitHash: string; changedPaths: string[] }> {
   const head = await getGitCommitHash(dir);
   if (head === null) throw new Error('Unable to read HEAD for exact-output commit');
-  const temporaryDir = await mkdtemp(path.join(tmpdir(), 'shannon-exact-index-'));
+  const temporaryDir = await mkdtemp(path.join(tmpdir(), 'whitekit-exact-index-'));
   const temporaryIndex = path.join(temporaryDir, 'index');
   const pathsToStage = files
     .filter((file) => file.contents !== null || expectedChangedPaths.includes(file.relPath))

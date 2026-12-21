@@ -100,7 +100,7 @@ function readRecordedWorkflowIds(runDir: string): readonly string[] {
  * resume (an auto-named directory whose name equals its original workflow id resolves
  * here). Otherwise the input is matched exactly against every workflow id the session
  * records have claimed — session.json is the only trustworthy reverse mapping, and a
- * valid workspace name may itself end in `_shannon-<digits>`, so the id naming
+ * valid workspace name may itself end in `_whitekit-<digits>`, so the id naming
  * convention is never used to guess.
  */
 export function resolveScanIdentity(input: string): ScanIdentity {

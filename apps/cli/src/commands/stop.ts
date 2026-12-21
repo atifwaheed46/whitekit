@@ -1,6 +1,6 @@
 /**
- * `shannon stop` command: stop one scan by workspace, or every scan with --all.
- * Never touches infra or data; to wipe Temporal state entirely, use `shannon reset`.
+ * `whitekit stop` command: stop one scan by workspace, or every scan with --all.
+ * Never touches infra or data; to wipe Temporal state entirely, use `whitekit reset`.
  */
 
 import path from 'node:path';

@@ -1,11 +1,11 @@
 {
-  "name": "@keygraph/shannon",
+  "name": "whitekit",
   "version": "0.0.0",
-  "description": "Shannon is an autonomous white-box AI pentester for web applications and APIs, by Keygraph.",
+  "description": "Whitekit is an autonomous white-box AI pentester for web applications and APIs.",
   "type": "module",
   "main": "dist/index.mjs",
   "bin": {
-    "shannon": "dist/index.mjs"
+    "whitekit": "dist/index.mjs"
   },
   "files": [
     "dist",
@@ -33,17 +33,17 @@
     "owasp",
     "exploitation",
     "appsec",
-    "keygraph"
+    "whitekit"
   ],
-  "author": "Keygraph, Inc.",
+  "author": "atifwaheed46",
   "license": "AGPL-3.0-only",
   "bugs": {
-    "url": "https://github.com/KeygraphHQ/shannon/issues"
+    "url": "https://github.com/atifwaheed46/whitekit/issues"
   },
-  "homepage": "https://github.com/KeygraphHQ/shannon#readme",
+  "homepage": "https://github.com/atifwaheed46/whitekit#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/KeygraphHQ/shannon.git",
+    "url": "git+https://github.com/atifwaheed46/whitekit.git",
     "directory": "apps/cli"
   },
   "engines": {

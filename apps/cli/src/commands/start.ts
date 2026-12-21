@@ -1,8 +1,8 @@
 /**
- * `shannon start` command — launch a pentest scan.
+ * `whitekit start` command — launch a pentest scan.
  *
  * Handles both local mode (local build, ./workspaces/, mounted prompts)
- * and npx mode (Docker Hub pull, ~/.shannon/).
+ * and npx mode (Docker Hub pull, ~/.whitekit/).
  */
 
 import { execFileSync } from 'node:child_process';
@@ -120,7 +120,7 @@ const DAMAGED_RECORDS_MESSAGE =
   "This workspace's internal records are damaged and it cannot be resumed. Its report files are untouched. Start a new scan with a different -w name.";
 
 const NEWER_RELEASE_MESSAGE =
-  'This workspace was created by a newer version of Shannon. Upgrade Shannon, or start a new scan with a different -w name.';
+  'This workspace was created by a newer version of Whitekit. Upgrade Whitekit, or start a new scan with a different -w name.';
 
 function readJsonFile(filePath: string): unknown {
   try {
@@ -133,7 +133,7 @@ function readJsonFile(filePath: string): unknown {
 function readLaunchState(filePath: string): LaunchState {
   if (!fs.existsSync(filePath)) {
     fail(
-      'This workspace was created by an earlier version of Shannon and cannot be resumed. Its files and report are untouched. Start a new scan with a different -w name.',
+      'This workspace was created by an earlier version of Whitekit and cannot be resumed. Its files and report are untouched. Start a new scan with a different -w name.',
     );
   }
   const value = readJsonFile(filePath);
@@ -187,7 +187,7 @@ export function classifyWorkspaceLaunch(
   if (!sessionExists) {
     if (fs.existsSync(workspacePath) && fs.readdirSync(workspacePath).length > 0) {
       fail(
-        'This directory is not a Shannon workspace, or its scan state is missing. Start a new scan with a different -w name.',
+        'This directory is not a Whitekit workspace, or its scan state is missing. Start a new scan with a different -w name.',
       );
     }
     return { isResume: false, ...(requestedOutputDir !== undefined && { outputDir: requestedOutputDir }) };
@@ -270,7 +270,7 @@ export function writeLaunchStateAtomically(
 /** Select the workflow ID before Docker starts so the container can carry it as immutable identity. */
 export function createWorkflowId(workspace: string, isResume: boolean, timestamp: number = Date.now()): string {
   if (isResume) return `${workspace}_resume_${timestamp}`;
-  return /_shannon-\d+$/.test(workspace) ? workspace : `${workspace}_shannon-${timestamp}`;
+  return /_whitekit-\d+$/.test(workspace) ? workspace : `${workspace}_whitekit-${timestamp}`;
 }
 
 export async function start(args: StartArgs): Promise<void> {
@@ -308,7 +308,7 @@ export async function start(args: StartArgs): Promise<void> {
     fail(`Invalid workspace name ${JSON.stringify(args.workspace)} (e.g. my-scan).`);
   }
   const workspace =
-    args.workspace ?? `${new URL(args.url).hostname.replace(/[^a-zA-Z0-9-]/g, '-')}_shannon-${Date.now()}`;
+    args.workspace ?? `${new URL(args.url).hostname.replace(/[^a-zA-Z0-9-]/g, '-')}_whitekit-${Date.now()}`;
   const workspacePath = path.join(workspacesDir, workspace);
   const requestedOutputDir = args.output ? path.resolve(expandHome(args.output)) : undefined;
   const launchDecision = classifyWorkspaceLaunch(
@@ -361,8 +361,8 @@ export async function start(args: StartArgs): Promise<void> {
 
   // 3. Generate the invocation identity.
   const suffix = randomSuffix();
-  const taskQueue = `shannon-${suffix}`;
-  const containerName = `shannon-worker-${suffix}`;
+  const taskQueue = `whitekit-${suffix}`;
+  const containerName = `whitekit-worker-${suffix}`;
   const workflowId = createWorkflowId(workspace, launchDecision.isResume);
 
   // 4. Create writable overlay directories after resume validation has succeeded.
@@ -383,9 +383,9 @@ export async function start(args: StartArgs): Promise<void> {
   }
 
   // 5. Pre-create overlay mount points (:ro mounts cannot create them).
-  const shannonDir = path.join(repo.hostPath, '.shannon');
+  const whitekitDir = path.join(repo.hostPath, '.whitekit');
   for (const dir of ['deliverables', 'scratchpad', '.playwright-cli']) {
-    fs.mkdirSync(path.join(shannonDir, dir), { recursive: true });
+    fs.mkdirSync(path.join(whitekitDir, dir), { recursive: true });
   }
   fs.mkdirSync(path.join(repo.hostPath, '.playwright'), { recursive: true });
   const worktreeGit = prepareWorktreeGitMounts(repo, internalPath);

@@ -1,14 +1,14 @@
 {
-  "name": "keygraph-shannon",
+  "name": "whitekit",
   "interface": {
-    "displayName": "Keygraph"
+    "displayName": "Whitekit"
   },
   "plugins": [
     {
-      "name": "shannon",
+      "name": "whitekit",
       "source": {
         "source": "local",
-        "path": "./plugins/shannon"
+        "path": "./plugins/whitekit"
       },
       "policy": {
         "installation": "AVAILABLE",

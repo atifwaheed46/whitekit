@@ -22,7 +22,7 @@ export const BASH_TIMEOUT_EXTENSION_DIR = path.join(import.meta.dirname, 'ai', '
 export const MODELS_CONFIG_PATH = '/app/models.json';
 
 /** Default deliverables subdirectory relative to repoPath */
-export const DEFAULT_DELIVERABLES_SUBDIR = '.shannon/deliverables';
+export const DEFAULT_DELIVERABLES_SUBDIR = '.whitekit/deliverables';
 
 /** Default audit log directory */
 export const DEFAULT_AUDIT_DIR = './workspaces';
@@ -32,7 +32,7 @@ export const DEFAULT_AUDIT_DIR = './workspaces';
  * (logs, prompts, session state, deliverables, browser artifacts). Keeps the
  * run folder's top level clean so only the final report is visible.
  */
-export const INTERNAL_DIR = '.shannon';
+export const INTERNAL_DIR = '.whitekit';
 
 /** Filename of the assembled report inside the deliverables dir (internal, source of the surfaced copy) */
 export const ASSEMBLED_REPORT_FILENAME = 'comprehensive_security_assessment_report.md';
@@ -64,7 +64,7 @@ export const STARTUP_ERROR_FILENAME = 'startup-error.json';
 
 /**
  * Resolve the session.json path for a run directory, preferring the current
- * `.shannon/` location and falling back to the legacy run-root location so
+ * `.whitekit/` location and falling back to the legacy run-root location so
  * pre-restructure workspaces remain listable and resumable.
  */
 export function resolveSessionJsonPath(runDir: string): string {
@@ -82,7 +82,7 @@ export function resolveSessionJsonPath(runDir: string): string {
 /**
  * Resolve the deliverables directory for a given repoPath and optional subdir override.
  * @param repoPath - Absolute path to the target repository
- * @param subdir - Subdirectory relative to repoPath (default: '.shannon/deliverables')
+ * @param subdir - Subdirectory relative to repoPath (default: '.whitekit/deliverables')
  */
 export function deliverablesDir(repoPath: string, subdir: string = DEFAULT_DELIVERABLES_SUBDIR): string {
   return path.join(repoPath, ...subdir.split('/'));

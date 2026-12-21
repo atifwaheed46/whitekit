@@ -323,7 +323,7 @@ export async function capellaWorkflow(input: CapellaWorkflowInput): Promise<Cape
 
   // Capella's activities live in this child's history, so the parent cannot observe them.
   // Each stage boundary is signalled up instead, which is what puts stage rows in
-  // `shannon status`. Export is skipped: it runs no model, so the parent drops it anyway.
+  // `whitekit status`. Export is skipped: it runs no model, so the parent drops it anyway.
   const parent = workflowInfo().parent;
   async function signalStage(stage: CapellaStage, status: 'running' | 'completed' | 'failed'): Promise<void> {
     if (parent === undefined || !CAPELLA_PROGRESS_STAGES.includes(stage)) return;

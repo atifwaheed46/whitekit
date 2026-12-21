@@ -89,8 +89,8 @@ function isPendingWorkflowIdentity(
   const candidate = value as Record<string, unknown>;
   const keys = Object.keys(candidate).sort();
   const workflowId = candidate.workflow_id;
-  const workflowPattern = new RegExp(`^${escapeRegExp(workspace)}_(?:shannon-|resume_)\\d+$`);
-  const workspaceIsWorkflowId = workflowId === workspace && /_shannon-\d+$/.test(workspace);
+  const workflowPattern = new RegExp(`^${escapeRegExp(workspace)}_(?:whitekit-|resume_)\\d+$`);
+  const workspaceIsWorkflowId = workflowId === workspace && /_whitekit-\d+$/.test(workspace);
   return (
     keys.length === 4 &&
     keys[0] === 'created_at' &&
@@ -101,7 +101,7 @@ function isPendingWorkflowIdentity(
     typeof workflowId === 'string' &&
     (workspaceIsWorkflowId || workflowPattern.test(workflowId)) &&
     typeof candidate.task_queue === 'string' &&
-    /^shannon-[0-9a-f]{8}$/.test(candidate.task_queue) &&
+    /^whitekit-[0-9a-f]{8}$/.test(candidate.task_queue) &&
     expectedFilename === `launch-${encodeURIComponent(candidate.task_queue)}.json` &&
     typeof candidate.created_at === 'string' &&
     !Number.isNaN(Date.parse(candidate.created_at)) &&

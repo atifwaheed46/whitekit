@@ -166,7 +166,7 @@ export function reconciliationDir(
 ): string {
   validateSessionId(sessionId);
   validateClass(vulnerabilityClass);
-  return path.resolve(workspacesDir, sessionId, '.shannon', 'reconciliation', vulnerabilityClass);
+  return path.resolve(workspacesDir, sessionId, '.whitekit', 'reconciliation', vulnerabilityClass);
 }
 
 async function ensureDirectory(parent: string, segment: string): Promise<string> {
@@ -216,7 +216,7 @@ async function ensureArtifactRoot(
   }
 
   let current = realWorkspaces;
-  for (const segment of [sessionId, '.shannon', 'reconciliation', vulnerabilityClass]) {
+  for (const segment of [sessionId, '.whitekit', 'reconciliation', vulnerabilityClass]) {
     current = await ensureDirectory(current, segment);
   }
   return current;
@@ -237,7 +237,7 @@ async function resolveArtifactRoot(
     throw new ReconciliationArtifactNotFoundError('Reconciliation workspace root is not visible');
   }
 
-  for (const segment of [sessionId, '.shannon', 'reconciliation', vulnerabilityClass]) {
+  for (const segment of [sessionId, '.whitekit', 'reconciliation', vulnerabilityClass]) {
     const next = path.join(current, segment);
     let stat: Stats;
     try {

@@ -1,7 +1,7 @@
 /**
  * Configuration resolver with environment-first, TOML-fallback precedence.
  *
- * Priority: process.env > ~/.shannon/config.toml
+ * Priority: process.env > ~/.whitekit/config.toml
  * Env var names match .env.example exactly; TOML uses nested sections.
  */
 
@@ -33,8 +33,8 @@ interface ConfigMapping {
 /** Maps every supported env var to its TOML path (section.key) and expected type. */
 const CONFIG_MAP: readonly ConfigMapping[] = [
   // Core — base_url points any provider at a proxy or gateway
-  { env: 'SHANNON_AI_MODEL', toml: 'core.model', type: 'string' },
-  { env: 'SHANNON_AI_BASE_URL', toml: 'core.base_url', type: 'string' },
+  { env: 'WHITEKIT_AI_MODEL', toml: 'core.model', type: 'string' },
+  { env: 'WHITEKIT_AI_BASE_URL', toml: 'core.base_url', type: 'string' },
 
   // Anthropic
   { env: 'ANTHROPIC_API_KEY', toml: 'anthropic.api_key', type: 'string' },
@@ -50,7 +50,7 @@ const CONFIG_MAP: readonly ConfigMapping[] = [
   { env: 'AWS_REGION', toml: 'bedrock.region', type: 'string' },
   { env: 'AWS_BEARER_TOKEN_BEDROCK', toml: 'bedrock.token', type: 'string' },
 
-  // Generic — credential for any provider Shannon does not curate
+  // Generic — credential for any provider Whitekit does not curate
   { env: GENERIC_API_KEY_ENV, toml: 'provider.api_key', type: 'string' },
 ] as const;
 
@@ -109,7 +109,7 @@ function loadTOML(): TOMLConfig | null {
     return parseTOML(content) as TOMLConfig;
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    fail(`Failed to parse ${configPath}: ${message}`, `Run 'npx @keygraph/shannon setup' to reconfigure.`);
+    fail(`Failed to parse ${configPath}: ${message}`, `Run 'npx whitekit setup' to reconfigure.`);
   }
 }
 
@@ -234,10 +234,10 @@ function validateConfig(config: TOMLConfig): string[] {
 
 function assertNoCredentialConflict(toml: TOMLConfig): void {
   const tomlBaseUrl = typeof toml.core?.base_url === 'string' ? toml.core.base_url : undefined;
-  if (!tomlBaseUrl || process.env.SHANNON_AI_BASE_URL) return;
+  if (!tomlBaseUrl || process.env.WHITEKIT_AI_BASE_URL) return;
 
   const tomlModel = typeof toml.core?.model === 'string' ? toml.core.model : DEFAULT_MODEL_SPEC;
-  const spec = parseModelSpec(process.env.SHANNON_AI_MODEL ?? tomlModel);
+  const spec = parseModelSpec(process.env.WHITEKIT_AI_MODEL ?? tomlModel);
   if (typeof spec === 'string' || !isCuratedProvider(spec.providerId)) return;
 
   for (const envVar of PROVIDER_API_KEY_ENV[spec.providerId]) {
@@ -249,7 +249,7 @@ function assertNoCredentialConflict(toml: TOMLConfig): void {
     if (envHasCredential) {
       fail(
         `${envVar} in your environment conflicts with the gateway credential in config.toml (core.base_url = ${tomlBaseUrl}).`,
-        `Unset ${envVar}, or set SHANNON_AI_BASE_URL to override both from the environment.`,
+        `Unset ${envVar}, or set WHITEKIT_AI_BASE_URL to override both from the environment.`,
       );
     }
     return;
@@ -262,7 +262,7 @@ function assertNoCredentialConflict(toml: TOMLConfig): void {
  * Resolve all config values into process.env (npx mode only).
  *
  * For each mapped variable: if not already set in the environment,
- * look it up in ~/.shannon/config.toml and inject it into process.env.
+ * look it up in ~/.whitekit/config.toml and inject it into process.env.
  * Local mode uses .env exclusively — TOML is skipped.
  * Exits with an error if the TOML contains unknown or invalid keys, or if an
  * ambient credential conflicts with a TOML-configured gateway credential.
@@ -279,7 +279,7 @@ export function resolveConfig(): void {
     fail(
       'Invalid configuration:',
       ...errors.map((err) => `  - ${err}`),
-      `Run 'npx @keygraph/shannon setup' to reconfigure.`,
+      `Run 'npx whitekit setup' to reconfigure.`,
     );
   }
 

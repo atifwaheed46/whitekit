@@ -1,6 +1,6 @@
 # Configuration
 
-Shannon can run without a configuration file, but configuration enables authenticated testing, scope guidance, rules of engagement, and report filtering.
+Whitekit can run without a configuration file, but configuration enables authenticated testing, scope guidance, rules of engagement, and report filtering.
 
 ## Credential Precedence
 
@@ -12,7 +12,7 @@ Source-build mode resolves credentials from:
 `npx` mode resolves credentials from:
 
 1. Environment variables
-2. `~/.shannon/config.toml`, created by `npx @keygraph/shannon setup`
+2. `~/.whitekit/config.toml`, created by `npx whitekit setup`
 
 Environment variables always win, so you can override saved config for a single session without editing files.
 
@@ -27,13 +27,13 @@ cp configs/example-config.yaml ./my-app-config.yaml
 Run with:
 
 ```bash
-npx @keygraph/shannon start -u https://example.com -r /path/to/repo -c ./my-app-config.yaml
+npx whitekit start -u https://example.com -r /path/to/repo -c ./my-app-config.yaml
 ```
 
 Source-build equivalent:
 
 ```bash
-./shannon start -u https://example.com -r /path/to/repo -c ./my-app-config.yaml
+./whitekit start -u https://example.com -r /path/to/repo -c ./my-app-config.yaml
 ```
 
 ## Basic Configuration Structure
@@ -133,18 +133,18 @@ finishes as "partial".
 | `guidance` | Free-text instruction to the report agent, such as which topics to exclude. |
 | `sarif` | SARIF 2.1.0 log alongside the Markdown report. On by default for exploit runs; set `"false"` to opt out. Ignored when `exploit` is `"false"`. |
 
-Every finding carries a severity, but it does not mean the same thing in each mode: an exploitative run measures severity from what the exploit demonstrated, while an analysis-only run assesses it from the class of flaw and the impact it would have. An analysis-only finding carries a confidence rating alongside its severity, since nothing was proven. Setting `min_confidence` on an exploitative run is ignored, and Shannon logs a warning naming the threshold to use instead.
+Every finding carries a severity, but it does not mean the same thing in each mode: an exploitative run measures severity from what the exploit demonstrated, while an analysis-only run assesses it from the class of flaw and the impact it would have. An analysis-only finding carries a confidence rating alongside its severity, since nothing was proven. Setting `min_confidence` on an exploitative run is ignored, and Whitekit logs a warning naming the threshold to use instead.
 
 ### SARIF Output
 
-On exploit-mode runs Shannon writes `report.sarif` next to `Security-Assessment-Report.pdf` at the workspace root by default, for upload to GitHub code scanning or any other SARIF consumer. No configuration is needed; set `sarif: "false"` to opt out.
+On exploit-mode runs Whitekit writes `report.sarif` next to `Security-Assessment-Report.pdf` at the workspace root by default, for upload to GitHub code scanning or any other SARIF consumer. No configuration is needed; set `sarif: "false"` to opt out.
 
 ```yaml
 report:
   sarif: "false"
 ```
 
-Each finding becomes one SARIF result, filed under a rule per vulnerability class (`shannon/injection`, `shannon/xss`, `shannon/auth`, `shannon/authz`, `shannon/ssrf`, and `shannon/miscellaneous` for findings outside those classes) and tagged with its OWASP Top Ten 2025 category. Results are anchored to the code location the analysis phase recorded, falling back to the HTTP entry point when the finding names no file. Severity maps onto SARIF's three levels: `critical` and `high` become `error`, `medium` becomes `warning`, everything else becomes `note`.
+Each finding becomes one SARIF result, filed under a rule per vulnerability class (`whitekit/injection`, `whitekit/xss`, `whitekit/auth`, `whitekit/authz`, `whitekit/ssrf`, and `whitekit/miscellaneous` for findings outside those classes) and tagged with its OWASP Top Ten 2025 category. Results are anchored to the code location the analysis phase recorded, falling back to the HTTP entry point when the finding names no file. Severity maps onto SARIF's three levels: `critical` and `high` become `error`, `medium` becomes `warning`, everything else becomes `note`.
 
 If the SARIF log cannot be written, the JSON and Markdown reports are still produced and the scan finishes as "partial".
 
@@ -168,7 +168,7 @@ Supported placeholders:
 - `$email_password`
 - `$email_totp`
 
-At runtime, Shannon replaces these placeholders with the credentials passed in the config.
+At runtime, Whitekit replaces these placeholders with the credentials passed in the config.
 
 ```yaml
 login_flow:
@@ -185,7 +185,7 @@ login_flow:
 To confirm your login flow works before committing to a full scan, add `--validate-auth` to `start`:
 
 ```bash
-npx @keygraph/shannon start -u https://your-app.com -r /path/to/repo -c config.yaml --validate-auth
+npx whitekit start -u https://your-app.com -r /path/to/repo -c config.yaml --validate-auth
 ```
 
 The run performs preflight and the single real login, then stops. No pentest, reconciliation, or report

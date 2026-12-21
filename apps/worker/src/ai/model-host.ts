@@ -19,7 +19,7 @@ export interface ModelHost {
 
 export type ModelSelectionResolver = () => Promise<ModelSelection>;
 
-class ShannonModelHost implements ModelHost {
+class WhitekitModelHost implements ModelHost {
   private selection: Promise<ModelSelection> | undefined;
 
   constructor(private readonly resolver: ModelSelectionResolver) {}
@@ -47,7 +47,7 @@ class ShannonModelHost implements ModelHost {
 
 /** Create an isolated host, primarily for callers with an explicit lifecycle or focused verification. */
 export function createModelHost(resolver: ModelSelectionResolver = resolveModelSelection): ModelHost {
-  return new ShannonModelHost(resolver);
+  return new WhitekitModelHost(resolver);
 }
 
 /** Process-local model host shared by production model callers. */

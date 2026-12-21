@@ -53,7 +53,7 @@ import { TraceEmitter } from './trace-emitter.js';
 import { providerTurnError, type SafeProviderTurnDetails, safeProviderTurnDetails } from './turn-error.js';
 
 declare global {
-  var SHANNON_DISABLE_LOADER: boolean | undefined;
+  var WHITEKIT_DISABLE_LOADER: boolean | undefined;
 }
 
 /** Built-in pi tools enabled for every agent (custom tool names are appended). */
@@ -254,7 +254,7 @@ export async function runPiPrompt(
   const execContext = detectExecutionContext(description);
   const progress = createProgressManager(
     { description, useCleanOutput: execContext.useCleanOutput },
-    global.SHANNON_DISABLE_LOADER ?? false,
+    global.WHITEKIT_DISABLE_LOADER ?? false,
   );
   const auditLogger = createAuditLogger(auditSession, agentName, attemptNumber);
 
@@ -265,8 +265,8 @@ export async function runPiPrompt(
   //    setting them on process.env is parallel-safe across this workflow's agents.
   process.env.PLAYWRIGHT_MCP_OUTPUT_DIR = deliverablesSubdir
     ? path.join(sourceDir, path.dirname(deliverablesSubdir), '.playwright-cli')
-    : path.join(sourceDir, '.shannon', '.playwright-cli');
-  if (deliverablesSubdir) process.env.SHANNON_DELIVERABLES_SUBDIR = deliverablesSubdir;
+    : path.join(sourceDir, '.whitekit', '.playwright-cli');
+  if (deliverablesSubdir) process.env.WHITEKIT_DELIVERABLES_SUBDIR = deliverablesSubdir;
 
   // 4. Resolve model + auth, then assemble the tool set (universal task/todo tools
   //    plus any caller-supplied collector/submit tools).
@@ -451,7 +451,7 @@ export async function runPiPrompt(
     }
     await writeErrorLog(sourceDir, safeError, duration, turnCount, retryable, pendingProviderDetails ?? undefined);
 
-    // A failed agent still spent money — on its own turns and, since Shannon's
+    // A failed agent still spent money — on its own turns and, since Whitekit's
     // prompts delegate the heavy work, mostly on `task` sub-agents. Both count
     // toward the run's usage.
     const usage = totalUsage(session, childUsage);

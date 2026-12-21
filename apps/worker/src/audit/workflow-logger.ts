@@ -125,12 +125,12 @@ function safeAgenticSastCode(code: string | undefined): string | undefined {
 
 /** One scan per worker process; the worker sets this flag for an auth-only run (see worker.ts). */
 function isAuthOnlyRun(): boolean {
-  return process.env.SHANNON_AUTH_ONLY === '1';
+  return process.env.WHITEKIT_AUTH_ONLY === '1';
 }
 
 /** One scan per worker process; the worker sets this flag for a model-validation run (see worker.ts). */
 function isModelOnlyRun(): boolean {
-  return process.env.SHANNON_VALIDATE_MODEL === '1';
+  return process.env.WHITEKIT_VALIDATE_MODEL === '1';
 }
 
 /** Both validation-only modes share the terminal heading and drop the pentest-only lines. */
@@ -140,8 +140,8 @@ function isValidationOnlyRun(): boolean {
 
 /** The log header title. A model-validation run writes no header, so only auth-only is framed here. */
 function validationLogTitle(): string {
-  if (isAuthOnlyRun()) return 'Shannon - Authentication Validation Log';
-  return 'Shannon Pentest - Scan Log';
+  if (isAuthOnlyRun()) return 'Whitekit - Authentication Validation Log';
+  return 'Whitekit Pentest - Scan Log';
 }
 
 function safeAgenticSastStageLabel(label: string | undefined): string | undefined {
@@ -190,7 +190,7 @@ function validationCheckLines(summary: WorkflowSummary): string[] {
 
 /** The model under validation, resolved exactly as the worker resolves it (see worker.ts). */
 function validationModelSpec(): string {
-  return process.env.SHANNON_AI_MODEL?.trim() || DEFAULT_MODEL_SPEC;
+  return process.env.WHITEKIT_AI_MODEL?.trim() || DEFAULT_MODEL_SPEC;
 }
 
 /** Keep normal PI names readable and losslessly quote any unexpected name. */
@@ -199,7 +199,7 @@ function formatToolName(tool: string): string {
 }
 
 /** One self-describing first line per per-agent file, appended once when its lease opens. */
-const AGENT_LOG_HEADER_PREFIX = '=== Shannon agent log: ';
+const AGENT_LOG_HEADER_PREFIX = '=== Whitekit agent log: ';
 
 function agentLogHeader(slug: string): string {
   return `${AGENT_LOG_HEADER_PREFIX}${slug} ===`;

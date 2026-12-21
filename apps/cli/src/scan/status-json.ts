@@ -1,5 +1,5 @@
 /**
- * Machine-readable snapshot of one scan, for `shannon status --json`.
+ * Machine-readable snapshot of one scan, for `whitekit status --json`.
  *
  * A point-in-time view built from the same derivation the human progress tree uses
  * (derive.ts), so the JSON and the rendered tree can never disagree about an agent's

@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 # Copy the repository-root llms docs into the skill so every client gets current docs.
-# Run from anywhere: plugins/shannon/scripts/sync-docs.sh   (add --check to fail on drift)
+# Run from anywhere: plugins/whitekit/scripts/sync-docs.sh   (add --check to fail on drift)
 #
-# The bundled copies sit in skills/shannon/references/, where the root docs' relative links
+# The bundled copies sit in skills/whitekit/references/, where the root docs' relative links
 # (README.md, docs/*.md, assets/*) do not resolve. Those links are rewritten to absolute GitHub
 # URLs on the way in. Links between llms.txt and llms-full.txt, which are bundled side by side,
 # and in-page anchors are left relative.
 set -euo pipefail
 plugin_dir="$(cd "$(dirname "$0")/.." && pwd)"
 repo_root="$(cd "$plugin_dir/../.." && pwd)"
-refs="$plugin_dir/skills/shannon/references"
-blob_base="https://github.com/KeygraphHQ/shannon/blob/main/"
-raw_base="https://raw.githubusercontent.com/KeygraphHQ/shannon/main/"
+refs="$plugin_dir/skills/whitekit/references"
+blob_base="https://github.com/atifwaheed46/whitekit/blob/main/"
+raw_base="https://raw.githubusercontent.com/atifwaheed46/whitekit/main/"
 
 # Print a root doc with its relative links made absolute. llms-full.txt inlines pages from docs/,
 # so a target missing at the repository root is looked up under docs/ before falling back to the
@@ -35,9 +35,9 @@ status=0
 for f in llms.txt llms-full.txt; do
   if [[ "${1:-}" == "--check" ]]; then
     if ! bundle "$repo_root/$f" | cmp -s - "$refs/$f"; then
-      msg="plugins/shannon/skills/shannon/references/$f is missing or out of date with $f at the repository root. Run plugins/shannon/scripts/sync-docs.sh to refresh it."
+      msg="plugins/whitekit/skills/whitekit/references/$f is missing or out of date with $f at the repository root. Run plugins/whitekit/scripts/sync-docs.sh to refresh it."
       if [[ -n "${GITHUB_ACTIONS:-}" ]]; then
-        echo "::error file=plugins/shannon/skills/shannon/references/$f::$msg"
+        echo "::error file=plugins/whitekit/skills/whitekit/references/$f::$msg"
       else
         echo "drift: $msg" >&2
       fi

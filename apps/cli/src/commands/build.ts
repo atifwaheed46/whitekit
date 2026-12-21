@@ -1,5 +1,5 @@
 /**
- * `shannon build` command — build the worker Docker image from the repository.
+ * `whitekit build` command — build the worker Docker image from the repository.
  * Requires a clone (Dockerfile in the working directory).
  */
 
@@ -11,7 +11,7 @@ export function build(noCache: boolean, version: string): void {
 
   if (!canBuildImage()) {
     fail(
-      'Build is only available when running from the Shannon repository',
+      'Build is only available when running from the Whitekit repository',
       '  (Dockerfile not found in current directory)',
     );
   }

@@ -4,7 +4,7 @@
 
 > **Upgrade PHP immediately.** Fixed versions: **8.2.35**, **8.3.36**, **8.4.27**, **8.5.12**. Upgrade first, then use this tool to confirm the upgrade has landed.
 
-The `--exp-php2shell` flag tests CVE-2026-109618, the first php2shell CVE: a PHP worker crash from an oversized `multipart/form-data` request. The probe sends a payload that triggers the crash and additionally checks the response headers for the PHP version. This flag is a single scripted probe and does not run the full Shannon pentest. Upgrade PHP regardless of the result.
+The `--exp-php2shell` flag tests CVE-2026-109618, the first php2shell CVE: a PHP worker crash from an oversized `multipart/form-data` request. The probe sends a payload that triggers the crash and additionally checks the response headers for the PHP version. This flag is a single scripted probe and does not run the full Whitekit pentest. Upgrade PHP regardless of the result.
 
 > **This probe crashes a PHP worker.** The request it sends is designed to exhaust memory and kill one worker process. It is not a read-only check. The probe stops at the crash and never attempts the second-stage code execution. The worker respawns in milliseconds, but only run the probe where a brief crash is acceptable. Do not point it at endpoints where a momentary worker crash would cause problems.
 
@@ -13,7 +13,7 @@ The `--exp-php2shell` flag tests CVE-2026-109618, the first php2shell CVE: a PHP
 Upgrade PHP first, then run the probe against a staging or local deployment to confirm the fix landed:
 
 ```
-npx @keygraph/shannon start --exp-php2shell -u https://staging.example.com
+npx whitekit start --exp-php2shell -u https://staging.example.com
 ```
 
 Before sending anything, the probe shows a confirmation prompt, because it will crash one PHP worker on the target.

@@ -5,7 +5,7 @@
 // as published by the Free Software Foundation.
 
 /**
- * Current-release Temporal orchestration for the Shannon pentest pipeline.
+ * Current-release Temporal orchestration for the Whitekit pentest pipeline.
  *
  * Every side effect (network, filesystem, git, model calls) is confined to an activity, reached
  * only through the proxied namespaces below (`acts`, `testActs`, `preflightActs`, and the rest)
@@ -127,7 +127,7 @@ const TESTING_RETRY = {
   nonRetryableErrorTypes: PRODUCTION_RETRY.nonRetryableErrorTypes,
 };
 
-// Per scan, since the timeout comes from SHANNON_AGENT_TIMEOUT_HOURS.
+// Per scan, since the timeout comes from WHITEKIT_AGENT_TIMEOUT_HOURS.
 function agentActs(startToCloseTimeoutMs: number): ActivityInterfaceFor<typeof activities> {
   return proxyActivities<typeof activities>({
     startToCloseTimeout: startToCloseTimeoutMs,
@@ -953,8 +953,8 @@ export async function pentestPipeline(input: PipelineInput): Promise<PipelineSta
     const auditRoot = (input.auditDir ?? '/app/workspaces').replace(/\/+$/, '');
     const capellaInput: CapellaWorkflowInput = {
       repoPath: input.repoPath,
-      artifactRoot: `${auditRoot}/${sessionId}/.shannon/capella`,
-      workflowLogPath: `${auditRoot}/${sessionId}/.shannon/workflow.log`,
+      artifactRoot: `${auditRoot}/${sessionId}/.whitekit/capella`,
+      workflowLogPath: `${auditRoot}/${sessionId}/.whitekit/workflow.log`,
       promptDir: input.promptDir ?? '/app/apps/worker/prompts',
       codePathAvoids: [...input.agenticSast.codePathAvoids],
       codePathFocus: [...input.agenticSast.codePathFocus],
@@ -986,7 +986,7 @@ export async function pentestPipeline(input: PipelineInput): Promise<PipelineSta
       if (result.status === 'succeeded') {
         // Only reductions that lost real coverage or a whole finding make the run partial;
         // hygiene reductions (malformed model output, salvage, rejected duplicates) are recorded
-        // as evidence but tolerated. Display coverage follows the same split so `shannon status`
+        // as evidence but tolerated. Display coverage follows the same split so `whitekit status`
         // agrees with the terminal state, while `reductions` still carries the full list.
         const nonTolerableReductions = (result.reductions ?? []).filter(
           (reduction) => !reductionIsTolerable(reduction),

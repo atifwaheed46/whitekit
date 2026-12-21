@@ -17,7 +17,7 @@ import type { WorkflowFailureType } from '../types/workflow-failures.js';
 
 // The provider boundary answers two independent questions and never lets one decide the other:
 //
-//   - Retryability: no Shannon-owned parser decides this. A typed PentestError keeps its own
+//   - Retryability: no Whitekit-owned parser decides this. A typed PentestError keeps its own
 //     verdict, context overflow is terminal, a genuinely-thrown SDK error with structured
 //     status/headers mirrors pi's request-layer policy, and every other (flattened) failure
 //     defers to pi's own isRetryableAssistantError helper.

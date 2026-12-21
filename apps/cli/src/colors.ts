@@ -9,7 +9,7 @@
 
 export const RESET = '\x1b[0m';
 
-/** Shannon brand gold — the running/completed accent, shared with the splash logo. */
+/** Whitekit brand gold — the running/completed accent, shared with the splash logo. */
 export const GOLD = '\x1b[38;2;244;197;66m';
 
 export const BOLD = '\x1b[1m';

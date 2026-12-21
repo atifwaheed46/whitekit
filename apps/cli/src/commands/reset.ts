@@ -1,5 +1,5 @@
 /**
- * `shannon reset` command — stop everything and wipe all Temporal data and volumes,
+ * `whitekit reset` command — stop everything and wipe all Temporal data and volumes,
  * returning the machine to a clean slate. The destructive counterpart to `stop`.
  */
 

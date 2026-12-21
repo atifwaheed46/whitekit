@@ -11,12 +11,12 @@ This guide covers the source-build workflow, common CLI commands, repository pat
 
 ## Clone and Build
 
-Use the source-build workflow if you want to run Shannon from a local clone, modify the open-source CLI, or keep the worker image built locally.
+Use the source-build workflow if you want to run Whitekit from a local clone, modify the open-source CLI, or keep the worker image built locally.
 
 ```bash
-# 1. Clone Shannon.
-git clone https://github.com/KeygraphHQ/shannon.git
-cd shannon
+# 1. Clone Whitekit.
+git clone https://github.com/atifwaheed46/whitekit.git
+cd whitekit
 
 # 2. Configure credentials.
 cp .env.example .env
@@ -26,7 +26,7 @@ pnpm install
 pnpm build
 
 # 4. Run a pentest.
-./shannon start -u https://your-app.com -r /path/to/your-repo
+./whitekit start -u https://your-app.com -r /path/to/your-repo
 ```
 
 At minimum, your `.env` file should include one supported AI provider credential, such as:
@@ -43,11 +43,11 @@ export ANTHROPIC_API_KEY="your-api-key"
 
 ## Prepare Your Repository
 
-Shannon can scan any repository on your machine. Pass an absolute or relative path with `-r`.
+Whitekit can scan any repository on your machine. Pass an absolute or relative path with `-r`.
 
 ```bash
-npx @keygraph/shannon start -u https://example.com -r /path/to/repo
-./shannon start -u https://example.com -r ./relative/path
+npx whitekit start -u https://example.com -r /path/to/repo
+./whitekit start -u https://example.com -r ./relative/path
 ```
 
 The target repository is mounted read-only inside the worker container.
@@ -57,10 +57,10 @@ The target repository is mounted read-only inside the worker container.
 Monitor progress:
 
 ```bash
-npx @keygraph/shannon logs [<workspace>]     # defaults to the single running scan, else the most recent
-npx @keygraph/shannon status [<workspace>]   # same default target; add --json for a machine-readable snapshot
-npx @keygraph/shannon scans
-npx @keygraph/shannon version
+npx whitekit logs [<workspace>]     # defaults to the single running scan, else the most recent
+npx whitekit status [<workspace>]   # same default target; add --json for a machine-readable snapshot
+npx whitekit scans
+npx whitekit version
 ```
 
 With no workspace, `logs` and `status` follow the single running scan; when several are running, name one.
@@ -68,16 +68,16 @@ With no workspace, `logs` and `status` follow the single running scan; when seve
 Source-build equivalents:
 
 ```bash
-./shannon logs [<workspace>]                 # the combined live log (unchanged default)
-./shannon logs [<workspace>] --agent <name>  # tail one agent's own log
-./shannon logs [<workspace>] --list-agents   # list the agents with their own log
-./shannon status [<workspace>]
-./shannon scans
-./shannon version
+./whitekit logs [<workspace>]                 # the combined live log (unchanged default)
+./whitekit logs [<workspace>] --agent <name>  # tail one agent's own log
+./whitekit logs [<workspace>] --list-agents   # list the agents with their own log
+./whitekit status [<workspace>]
+./whitekit scans
+./whitekit version
 ```
 
-Every scan writes one combined `.shannon/workflow.log` and a per-agent projection of it under
-`.shannon/agents/`: one file per pipeline agent (`recon.log`, `xss-vuln.log`, …) and one per Capella
+Every scan writes one combined `.whitekit/workflow.log` and a per-agent projection of it under
+`.whitekit/agents/`: one file per pipeline agent (`recon.log`, `xss-vuln.log`, …) and one per Capella
 stage (`agentic-sast-research.log`, …). Delegated subagents fold into their parent's file, and a
 Capella stage's concurrent sessions share its file with an inline session label. The combined log
 stays canonical; the per-agent files are best-effort projections.
@@ -88,60 +88,60 @@ Open the Temporal Web UI for detailed monitoring:
 open http://localhost:8233
 ```
 
-Stop Shannon:
+Stop Whitekit:
 
 ```bash
-npx @keygraph/shannon stop [<workspace>] # stop one scan (defaults to the single running scan; confirms first; add --yes/-y to skip)
-npx @keygraph/shannon stop --all         # stop all scans (Temporal stays up)
-npx @keygraph/shannon reset              # stop everything and wipe all Temporal data (type 'confirm' to proceed; cannot be skipped)
+npx whitekit stop [<workspace>] # stop one scan (defaults to the single running scan; confirms first; add --yes/-y to skip)
+npx whitekit stop --all         # stop all scans (Temporal stays up)
+npx whitekit reset              # stop everything and wipe all Temporal data (type 'confirm' to proceed; cannot be skipped)
 ```
 
 Source-build equivalents:
 
 ```bash
-./shannon stop [<workspace>]             # stop one scan (defaults to the single running scan; confirms first; add --yes/-y to skip)
-./shannon stop --all                     # stop all scans (Temporal stays up)
-./shannon reset                          # stop everything and wipe all Temporal data (type 'confirm' to proceed; cannot be skipped)
+./whitekit stop [<workspace>]             # stop one scan (defaults to the single running scan; confirms first; add --yes/-y to skip)
+./whitekit stop --all                     # stop all scans (Temporal stays up)
+./whitekit reset                          # stop everything and wipe all Temporal data (type 'confirm' to proceed; cannot be skipped)
 ```
 
 Usage examples:
 
 ```bash
 # Basic pentest.
-npx @keygraph/shannon start -u https://example.com -r /path/to/repo
+npx whitekit start -u https://example.com -r /path/to/repo
 
 # With a configuration file.
-npx @keygraph/shannon start -u https://example.com -r /path/to/repo -c /path/to/my-config.yaml
+npx whitekit start -u https://example.com -r /path/to/repo -c /path/to/my-config.yaml
 
 # Custom output directory.
-npx @keygraph/shannon start -u https://example.com -r /path/to/repo -o ./my-reports
+npx whitekit start -u https://example.com -r /path/to/repo -o ./my-reports
 
 # Named workspace.
-npx @keygraph/shannon start -u https://example.com -r /path/to/repo -w q1-audit
+npx whitekit start -u https://example.com -r /path/to/repo -w q1-audit
 
 # Stream the log until the scan finishes, then exit on its outcome (useful in CI).
-npx @keygraph/shannon start -u https://example.com -r /path/to/repo --follow
+npx whitekit start -u https://example.com -r /path/to/repo --follow
 
 # Validate the configured login only, then stop (no pentest or report).
-npx @keygraph/shannon start -u https://example.com -r /path/to/repo -c /path/to/my-config.yaml --validate-auth
+npx whitekit start -u https://example.com -r /path/to/repo -c /path/to/my-config.yaml --validate-auth
 
 # List running and completed scans.
-npx @keygraph/shannon scans
+npx whitekit scans
 ```
 
 Source-build examples:
 
 ```bash
-./shannon start -u https://example.com -r /path/to/repo
-./shannon start -u https://example.com -r /path/to/repo -c /path/to/my-config.yaml
-./shannon start -u https://example.com -r /path/to/repo -o ./my-reports
-./shannon start -u https://example.com -r /path/to/repo -w q1-audit
-./shannon start -u https://example.com -r /path/to/repo --follow
-./shannon start -u https://example.com -r /path/to/repo -c /path/to/my-config.yaml --validate-auth
-./shannon scans
+./whitekit start -u https://example.com -r /path/to/repo
+./whitekit start -u https://example.com -r /path/to/repo -c /path/to/my-config.yaml
+./whitekit start -u https://example.com -r /path/to/repo -o ./my-reports
+./whitekit start -u https://example.com -r /path/to/repo -w q1-audit
+./whitekit start -u https://example.com -r /path/to/repo --follow
+./whitekit start -u https://example.com -r /path/to/repo -c /path/to/my-config.yaml --validate-auth
+./whitekit scans
 
 # Rebuild the worker image.
-./shannon build --no-cache
+./whitekit build --no-cache
 ```
 
 ## Output and Results
@@ -149,17 +149,17 @@ Source-build examples:
 Results are saved to the workspaces directory:
 
 - `./workspaces/` in source-build mode
-- `~/.shannon/workspaces/` in `npx` mode
+- `~/.whitekit/workspaces/` in `npx` mode
 
 Use `-o <path>` to copy deliverables to a custom output directory after a run completes.
 
-Output structure — the run directory's top level holds the final report, in PDF and Markdown; everything else is nested under a hidden `.shannon/` directory:
+Output structure — the run directory's top level holds the final report, in PDF and Markdown; everything else is nested under a hidden `.whitekit/` directory:
 
 ```text
 workspaces/{hostname}_{sessionId}/
 |-- Security-Assessment-Report.pdf  # the final report (PDF)
 |-- Security-Assessment-Report.md   # the final report (Markdown)
-`-- .shannon/                       # internals
+`-- .whitekit/                       # internals
     |-- deliverables/               # report source, per-phase analysis, queues
     |-- agents/                     # per-agent log projections, one file per agent/Capella stage
     |-- prompts/                    # rendered prompts

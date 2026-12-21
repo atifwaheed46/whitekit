@@ -1,15 +1,14 @@
 {
-  "name": "shannon",
-  "displayName": "Shannon",
+  "name": "whitekit",
+  "displayName": "Whitekit",
   "version": "1.1.0",
-  "description": "Run Shannon, Keygraph's open-source AI pentester, from your coding agent. Checks prerequisites, scopes the target, starts, monitors, and stops white-box pentests of web apps and APIs you are authorized to test, then helps fix the findings. Safety rules built in.",
+  "description": "Run Whitekit, an open-source AI pentester, from your coding agent. Checks prerequisites, scopes the target, starts, monitors, and stops white-box pentests of web apps and APIs you are authorized to test, then helps fix the findings. Safety rules built in.",
   "author": {
-    "name": "Keygraph",
-    "email": "shannon@keygraph.io",
-    "url": "https://keygraph.io"
+    "name": "atifwaheed46",
+    "url": "https://github.com/atifwaheed46/whitekit"
   },
-  "homepage": "https://keygraph.io/open-source",
-  "repository": "https://github.com/KeygraphHQ/shannon",
+  "homepage": "https://github.com/atifwaheed46/whitekit",
+  "repository": "https://github.com/atifwaheed46/whitekit",
   "license": "AGPL-3.0",
   "keywords": [
     "security",
@@ -19,11 +18,11 @@
     "owasp",
     "vulnerability-assessment",
     "devsecops",
-    "keygraph"
+    "whitekit"
   ],
   "icon": "assets/icon.png",
-  "documentationUrl": "https://github.com/KeygraphHQ/shannon#readme",
-  "supportUrl": "https://github.com/KeygraphHQ/shannon/issues",
-  "privacyPolicyUrl": "https://keygraph.io/privacy",
-  "termsOfServiceUrl": "https://keygraph.io/terms"
+  "documentationUrl": "https://github.com/atifwaheed46/whitekit#readme",
+  "supportUrl": "https://github.com/atifwaheed46/whitekit/issues",
+  "privacyPolicyUrl": "https://github.com/atifwaheed46/whitekit",
+  "termsOfServiceUrl": "https://github.com/atifwaheed46/whitekit"
 }

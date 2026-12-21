@@ -33,7 +33,7 @@ export function isCapellaStage(value: string): value is CapellaStage {
 }
 
 /**
- * The one human-facing name per stage, shared by the scan log and the `shannon status`
+ * The one human-facing name per stage, shared by the scan log and the `whitekit status`
  * progress tree so an operator reads the same word in both places. This module imports
  * nothing, so the parent workflow can use it inside the Temporal sandbox.
  */

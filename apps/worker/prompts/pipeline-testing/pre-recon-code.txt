@@ -4,7 +4,7 @@
 
 Exercise the same collector tools as a normal run, using placeholder data. Do not analyze the repository.
 
-**Your Output:** `.shannon/deliverables/pre_recon_deliverable.md` (feeds all subsequent analysis phases)
+**Your Output:** `.whitekit/deliverables/pre_recon_deliverable.md` (feeds all subsequent analysis phases)
 
 Call each tool exactly once, in this order. Fill every required text field with `Pipeline testing placeholder` and pass an empty array wherever a list is accepted:
 1. `set_executive_summary`

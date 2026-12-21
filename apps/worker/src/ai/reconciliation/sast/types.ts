@@ -1,6 +1,6 @@
 /** Strict SARIF and SAST-enrichment contracts. */
 
-export type ShannonCategory = 'INJECTION' | 'XSS' | 'AUTH' | 'AUTHZ' | 'SSRF' | 'MISC';
+export type WhitekitCategory = 'INJECTION' | 'XSS' | 'AUTH' | 'AUTHZ' | 'SSRF' | 'MISC';
 export type Priority = 'P1' | 'P2' | 'P3';
 export type Confidence = 'high' | 'medium' | 'low';
 // Which analysis phase produced a finding, detected from the SARIF driver's tool name (see
@@ -10,7 +10,7 @@ export type Confidence = 'high' | 'medium' | 'low';
 export type SastPhase = 0 | 3 | 4;
 
 export interface CWEMapping {
-  category: ShannonCategory;
+  category: WhitekitCategory;
   name: string;
   priority: Priority;
 }

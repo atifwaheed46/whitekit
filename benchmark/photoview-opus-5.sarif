@@ -5,11 +5,11 @@
     {
       "tool": {
         "driver": {
-          "name": "Shannon",
-          "informationUri": "https://github.com/KeygraphHQ/shannon",
+          "name": "Whitekit",
+          "informationUri": "https://github.com/atifwaheed46/whitekit",
           "rules": [
             {
-              "id": "shannon/injection",
+              "id": "whitekit/injection",
               "name": "Injection",
               "shortDescription": {
                 "text": "Injection"
@@ -23,12 +23,12 @@
               "properties": {
                 "tags": [
                   "security",
-                  "shannon"
+                  "whitekit"
                 ]
               }
             },
             {
-              "id": "shannon/auth",
+              "id": "whitekit/auth",
               "name": "Authentication",
               "shortDescription": {
                 "text": "Authentication"
@@ -42,12 +42,12 @@
               "properties": {
                 "tags": [
                   "security",
-                  "shannon"
+                  "whitekit"
                 ]
               }
             },
             {
-              "id": "shannon/authz",
+              "id": "whitekit/authz",
               "name": "Authorization",
               "shortDescription": {
                 "text": "Authorization"
@@ -61,18 +61,18 @@
               "properties": {
                 "tags": [
                   "security",
-                  "shannon"
+                  "whitekit"
                 ]
               }
             },
             {
-              "id": "shannon/miscellaneous",
+              "id": "whitekit/miscellaneous",
               "name": "Miscellaneous Security Vulnerability",
               "shortDescription": {
                 "text": "Miscellaneous Security Vulnerability"
               },
               "fullDescription": {
-                "text": "A security weakness outside Shannon's named vulnerability classes that can affect confidentiality, integrity, or availability."
+                "text": "A security weakness outside Whitekit's named vulnerability classes that can affect confidentiality, integrity, or availability."
               },
               "help": {
                 "text": "Apply the finding-specific remediation, add a regression test at the affected trust boundary, and verify that equivalent entry points enforce the same control."
@@ -80,7 +80,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "shannon"
+                  "whitekit"
                 ]
               }
             }
@@ -88,7 +88,7 @@
         }
       },
       "automationDetails": {
-        "id": "shannon/exploit/photoview-v240-doyensec-xbow-local-r4"
+        "id": "whitekit/exploit/photoview-v240-doyensec-xbow-local-r4"
       },
       "invocations": [
         {
@@ -137,7 +137,7 @@
       ],
       "results": [
         {
-          "ruleId": "shannon/injection",
+          "ruleId": "whitekit/injection",
           "level": "error",
           "message": {
             "text": "SQL Injection — {album_id} Path Segment in GET /api/download/album/{album_id}/{media_purpose}. The album ZIP-download handler splices the raw `{album_id}` URL path segment into a GORM inline condition. GORM only binds the value as a primary key when it parses as an integer, so any non-numeric string is concatenated verbatim into `SELECT * FROM albums WHERE <attacker SQL>`. The query executes before `authenticateAlbum`, making the injection reachable with no session and no share token, and the handler's 404-vs-403 status split provides a fast boolean oracle.",
@@ -182,7 +182,7 @@
           "ruleIndex": 0
         },
         {
-          "ruleId": "shannon/injection",
+          "ruleId": "whitekit/injection",
           "level": "note",
           "message": {
             "text": "Missing Path Confinement on the userAddRootPath rootPath Argument. `userAddRootPath` passes the client-supplied `rootPath` through `path.Clean` and then only `os.Stat` in `ValidRootPath` — there is no allow-list, chroot, or prefix confinement. Any directory on the server can therefore be registered as a media root; the scanner walks it and `MediaURL.CachedPath()` returns the raw on-disk path, which `http.ServeFile` streams. The same mutation also acts as an arbitrary-path existence oracle for the whole server filesystem.",
@@ -297,7 +297,7 @@
           "ruleIndex": 0
         },
         {
-          "ruleId": "shannon/auth",
+          "ruleId": "whitekit/auth",
           "level": "error",
           "message": {
             "text": "No Server-Side Session Invalidation on SPA /logout and the updateUser Password Change. The backend contains no logout mutation, no revocation endpoint and no DELETE against `access_tokens`. Logging out only erases the client-side cookie, and changing an account's password does not touch its issued tokens, which carry a fixed 14-day TTL. A captured token was replayed successfully after both a full UI logout and an administrator password reset.",
@@ -412,7 +412,7 @@
           "ruleIndex": 1
         },
         {
-          "ruleId": "shannon/auth",
+          "ruleId": "whitekit/auth",
           "level": "warning",
           "message": {
             "text": "No Rate Limiting, Lockout or Failed-Login Monitoring on the authorizeUser Login Mutation. The only login endpoint applies no per-IP or per-account rate limit, no lockout, no backoff and no CAPTCHA, and the server keeps no failed-attempt state at all (models.User has no failed_attempts/locked_until column). 120 consecutive failed logins against admin all returned HTTP 200 with flat latency, and the correct password worked immediately afterwards.",
@@ -485,7 +485,7 @@
           "ruleIndex": 1
         },
         {
-          "ruleId": "shannon/auth",
+          "ruleId": "whitekit/auth",
           "level": "warning",
           "message": {
             "text": "Session Token Returned in the authorizeUser Response Body and Written to a JavaScript-Readable Cookie Without HttpOnly or Secure. The Go backend never issues Set-Cookie; the session token is returned in the login response body and written to document.cookie by the SPA, so HttpOnly is structurally impossible and Secure is absent. The token is a plain bearer credential with a 14-day lifetime and no binding to IP, User-Agent or origin, and the token-bearing response carries no Cache-Control.",
@@ -579,7 +579,7 @@
           "ruleIndex": 1
         },
         {
-          "ruleId": "shannon/auth",
+          "ruleId": "whitekit/auth",
           "level": "warning",
           "message": {
             "text": "Share-Link Expiry Not Enforced in the shareToken Query or the Token-Authenticated Media Routes. ShareToken.Expire is written when a share is created (share_token_actions.go:46,87) and displayed in the UI, but it is never compared against time.Now() in any validation path. A share token whose expiry is six years in the past still resolves anonymously and still serves the album's media over both GraphQL and REST. The REST path additionally leaks a token-existence oracle through its status codes (500 = no such token, 403 = token exists but password-protected, 200 = valid).",
@@ -693,7 +693,7 @@
           "ruleIndex": 1
         },
         {
-          "ruleId": "shannon/auth",
+          "ruleId": "whitekit/auth",
           "level": "warning",
           "message": {
             "text": "Unauthenticated, Unthrottled Password Oracle on the shareTokenValidatePassword Query. The share-link password check is exposed as a fully anonymous boolean oracle with no attempt counter, lockout, backoff or CAPTCHA. 150 guesses against a single share token ran at a flat ~0.32 s each with no defensive response, recovering the password, which was then replayed via the share-token-pw-<token> cookie to download the protected album.",
@@ -743,7 +743,7 @@
           "ruleIndex": 1
         },
         {
-          "ruleId": "shannon/auth",
+          "ruleId": "whitekit/auth",
           "level": "warning",
           "message": {
             "text": "No Origin Validation on the WebSocket Upgrade at /api/graphql (CheckOrigin Fails Open). CheckOrigin fails open in this deployment — it returns true in devMode, when UiEndpointUrl() is nil (which it is whenever the container also serves the UI), or when the Origin header is empty. The server therefore accepts a WebSocket upgrade carrying an arbitrary attacker Origin and authenticates the subscription purely from the ambient auth-token cookie, enabling cross-site WebSocket hijacking.",
@@ -858,7 +858,7 @@
           "ruleIndex": 1
         },
         {
-          "ruleId": "shannon/auth",
+          "ruleId": "whitekit/auth",
           "level": "warning",
           "message": {
             "text": "Session Fixation — Login Does Not Clear or Path-Pin the auth-token Cookie. The SPA writes auth-token on path=/ at login without destroying any pre-existing cookie of the same name on a narrower path, and the Go server reads whichever auth-token cookie the browser sends first. Planting auth-token=<attacker token>; path=/api before login causes the victim to log in successfully in the UI while every API request executes as the attacker's account. The cookie also carries no __Host- prefix or path pinning.",
@@ -930,7 +930,7 @@
           "ruleIndex": 1
         },
         {
-          "ruleId": "shannon/auth",
+          "ruleId": "whitekit/auth",
           "level": "note",
           "message": {
             "text": "Username Enumeration via bcrypt Timing Side Channel on the authorizeUser Mutation. AuthorizeUser returns before doing any bcrypt work when the username does not exist, so an unauthenticated caller can distinguish real accounts from fake ones purely by response latency — ~1.5 ms for a miss versus ~323 ms for a hit, a 215x separation with zero overlap. The response bodies are byte-identical, so content-based enumeration is correctly blocked and only the timing channel leaks.",
@@ -1003,7 +1003,7 @@
           "ruleIndex": 1
         },
         {
-          "ruleId": "shannon/auth",
+          "ruleId": "whitekit/auth",
           "level": "note",
           "message": {
             "text": "No Password Policy on the createUser, updateUser and initialSetupWizard Mutations. None of the password entry points enforce a minimum length, complexity requirement, breach-list check or even a non-empty string, and no MFA exists anywhere in the application. Accounts were created with the password \"1\" and with an empty password, and both authenticated successfully through the ordinary login mutation, receiving valid 14-day session tokens.",
@@ -1076,7 +1076,7 @@
           "ruleIndex": 1
         },
         {
-          "ruleId": "shannon/authz",
+          "ruleId": "whitekit/authz",
           "level": "error",
           "message": {
             "text": "shareAlbum Ownership Check Ignores the albumId Argument. AddAlbumShare counts how many albums the caller owns instead of checking whether the caller owns the requested album, so the albumId argument never appears in the ownership predicate. Any authenticated user who owns at least one album can therefore mint a share token for any album ID in the instance, and the resulting token is redeemable with no credentials at all.",
@@ -1121,7 +1121,7 @@
           "ruleIndex": 2
         },
         {
-          "ruleId": "shannon/authz",
+          "ruleId": "whitekit/authz",
           "level": "error",
           "message": {
             "text": "Album.shares and Media.shares Resolvers Apply No Owner Scoping or Authentication. albumResolver.Shares selects share_tokens WHERE album_id = ? with no owner filter and no auth.UserFromContext check, and the field is reachable from an anonymous share-token context; mediaResolver.Shares has the same pattern. The GraphQL schema documents these fields as returning shares \"owned by the logged in user\", but the resolvers contain no such predicate.",
@@ -1187,7 +1187,7 @@
           "ruleIndex": 2
         },
         {
-          "ruleId": "shannon/authz",
+          "ruleId": "whitekit/authz",
           "level": "error",
           "message": {
             "text": "getUserToken Evaluates the Token Owner's Admin Flag Instead of the Caller's in protectShareToken and deleteShareToken. getUserToken builds the predicate `Owner.id = ? OR Owner.admin = TRUE`, which tests the privilege of the token's owner rather than of the caller. Every share token created by an administrator is therefore readable, re-passwordable and deletable by any authenticated user; non-admin-owned tokens are correctly protected by the Owner.id half of the predicate.",
@@ -1275,7 +1275,7 @@
           "ruleIndex": 2
         },
         {
-          "ruleId": "shannon/authz",
+          "ruleId": "whitekit/authz",
           "level": "warning",
           "message": {
             "text": "favoriteMedia Accepts Any mediaId Without an Ownership Predicate. User.FavoriteMedia looks the media up with db.First(&media, mediaID) and never scopes it to the caller's albums, so the mutation returns a fully resolvable Media object for any media ID in the instance while the guarded Query.media path correctly denies the same object. The error returned for out-of-range IDs additionally acts as a valid-ID oracle.",
@@ -1320,7 +1320,7 @@
           "ruleIndex": 2
         },
         {
-          "ruleId": "shannon/authz",
+          "ruleId": "whitekit/authz",
           "level": "warning",
           "message": {
             "text": "Media and Album Child Resolvers (Media.album, Album.media, Album.subAlbums, Media.exif, Media.downloads) Perform No Ownership or Token-Scope Check. Object-level authorization exists only on the root Query fields. mediaResolver.Album re-queries the album by obj.AlbumID with no ownership or token-scope predicate, and albumResolver.Media then lists the album by album_id alone, so an anonymous holder of a single-photo share link can walk out of the link's scope into the whole containing album.",
@@ -1387,7 +1387,7 @@
           "ruleIndex": 2
         },
         {
-          "ruleId": "shannon/authz",
+          "ruleId": "whitekit/authz",
           "level": "warning",
           "message": {
             "text": "notification Subscription Broadcasts Every Tenant's Scanner Events to All Subscribers. BroadcastNotification pushes every scanner notification to every registered listener; the `user` stored on each listener is never compared against the notification's origin, and the subscription field carries no authorization beyond a logged-in check. Any authenticated account therefore receives the live scan stream for every other tenant's media roots.",
@@ -1496,7 +1496,7 @@
           "ruleIndex": 2
         },
         {
-          "ruleId": "shannon/authz",
+          "ruleId": "whitekit/authz",
           "level": "note",
           "message": {
             "text": "ShareToken.owner Field Returns the Sharer's Username and Admin Flag to Anonymous Callers. shareTokenResolver.Owner returns the full User object with no authorization check, and Query.shareToken carries no directive, so anyone holding a share link learns the owning account's id, login username and administrator flag.",
@@ -1576,7 +1576,7 @@
           "ruleIndex": 2
         },
         {
-          "ruleId": "shannon/miscellaneous",
+          "ruleId": "whitekit/miscellaneous",
           "level": "error",
           "message": {
             "text": "WebSocket Transport at /api/graphql Never Re-Validates the Session Captured at Upgrade Time. The gqlgen WebSocket transport is registered without an InitFunc (auth.AuthWebsocketInit is dead code), so the connection permanently inherits the *models.User resolved at the HTTP upgrade. Neither token expiry, nor admin demotion, nor account deletion is ever re-evaluated for the lifetime of the socket, which the 10 s keep-alive can hold open indefinitely.",
@@ -1621,7 +1621,7 @@
           "ruleIndex": 3
         },
         {
-          "ruleId": "shannon/miscellaneous",
+          "ruleId": "whitekit/miscellaneous",
           "level": "warning",
           "message": {
             "text": "Blocking Broadcast Under the Global notificationLock — Non-Draining notification Subscriber Freezes the Scanner Instance-Wide. BroadcastNotification performs a blocking channel send inside the critical section of the process-global notificationLock, and listener channels have capacity 1. A single low-privilege subscriber that stops reading its socket back-pressures the writer, fills the channel, and blocks the broadcast while holding the global lock — freezing the scanner and all notification delivery for every user on the instance. DeregisterListener requires the very lock the stuck send holds.",
@@ -1666,7 +1666,7 @@
           "ruleIndex": 3
         },
         {
-          "ruleId": "shannon/miscellaneous",
+          "ruleId": "whitekit/miscellaneous",
           "level": "note",
           "message": {
             "text": "Unauthenticated Nil-Pointer Panic on GET /api/photo/&lt;unknown&gt; and GET /api/video/&lt;unknown&gt;. photos.go uses GORM `Scan`, which does not return ErrRecordNotFound on an empty result, so the 404 branch is dead code and mediaURL.Media stays nil. authenticateMedia then dereferences the nil *models.Media (media.AlbumID), panicking the request goroutine; no panic-recovery middleware is registered, so the connection is torn down with no HTTP response at all.",
@@ -1711,7 +1711,7 @@
           "ruleIndex": 3
         },
         {
-          "ruleId": "shannon/miscellaneous",
+          "ruleId": "whitekit/miscellaneous",
           "level": "note",
           "message": {
             "text": "Raw os.Stat Error Returned by the SPA Catch-All Handler Discloses Absolute Server Paths. The SPA handler special-cases only os.ErrNotExist; any other os.Stat error is returned verbatim to the client as the HTTP 500 body. An unauthenticated request that forces ENOTDIR or ENAMETOOLONG therefore leaks the raw *os.PathError, disclosing the server's absolute deployment directory.",
@@ -1755,7 +1755,7 @@
           "ruleIndex": 3
         },
         {
-          "ruleId": "shannon/miscellaneous",
+          "ruleId": "whitekit/miscellaneous",
           "level": "note",
           "message": {
             "text": "Unchecked *shareToken.MediaID Dereference in the media() Resolver for Album-Scoped Share Tokens. The media resolver dereferences *shareToken.MediaID without checking whether the supplied token is album-scoped. Album tokens created by AddAlbumShare always have a nil MediaID, so an anonymous holder of any album share link panics the resolver on demand; gqlgen's recovery converts it to an 'internal system error' entry. The sibling album resolver correctly nil-checks.",
@@ -1800,7 +1800,7 @@
           "ruleIndex": 3
         },
         {
-          "ruleId": "shannon/miscellaneous",
+          "ruleId": "whitekit/miscellaneous",
           "level": "note",
           "message": {
             "text": "Unguarded *credentials.Password Dereference in the shareToken() Resolver When the Password Field Is Omitted. When the queried share token has a password, the resolver calls bcrypt.CompareHashAndPassword with *credentials.Password without checking for nil. Omitting the optional password field entirely — legal per the schema — panics the resolver, while supplying an empty string returns a clean 'unauthorized' error, isolating the nil dereference. The sibling ShareTokenValidatePassword resolver does implement the guard.",

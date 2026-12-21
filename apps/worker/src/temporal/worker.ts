@@ -7,7 +7,7 @@
 // as published by the Free Software Foundation.
 
 /**
- * Combined Temporal worker + client for Shannon pentest pipeline.
+ * Combined Temporal worker + client for Whitekit pentest pipeline.
  *
  * Starts a worker on a per-invocation task queue, submits a workflow,
  * waits for the result, and exits. Designed to run as a single ephemeral
@@ -18,7 +18,7 @@
  *
  * Options:
  *   --task-queue <name>    Task queue name (required, unique per scan)
- *   --workflow-id <id>     Workflow ID selected by the Shannon CLI
+ *   --workflow-id <id>     Workflow ID selected by the Whitekit CLI
  *   --config <path>        Configuration file path
  *   --output <path>        Stable mounted path for final customer report copies
  *   --workspace <name>     Resume from existing workspace
@@ -257,13 +257,13 @@ interface CliArgs {
 }
 
 function showUsage(): void {
-  console.log('\nShannon Worker');
+  console.log('\nWhitekit Worker');
   console.log('Combined worker + client for pentest pipeline\n');
   console.log('Usage:');
   console.log('  node dist/temporal/worker.js <webUrl> <repoPath> --task-queue <name> [options]\n');
   console.log('Options:');
   console.log('  --task-queue <name>    Task queue name (required)');
-  console.log('  --workflow-id <id>     Workflow ID selected by the Shannon CLI');
+  console.log('  --workflow-id <id>     Workflow ID selected by the Whitekit CLI');
   console.log('  --config <path>        Configuration file path');
   console.log('  --workspace <name>     Resume from existing workspace');
   console.log('  --output <path>        Stable mounted path for final customer report copies');
@@ -392,7 +392,7 @@ function escapeRegExp(value: string): string {
 /** Accept a CLI-owned ID only when it preserves this launch branch's public naming contract. */
 function selectWorkflowId(requested: string | undefined, fallback: string, expected: RegExp): string {
   if (requested === undefined) return fallback;
-  if (!expected.test(requested)) throw new Error('Invalid workflow identity supplied by the Shannon CLI');
+  if (!expected.test(requested)) throw new Error('Invalid workflow identity supplied by the Whitekit CLI');
   return requested;
 }
 
@@ -447,11 +447,11 @@ async function terminateExistingWorkflows(client: Client, workspaceName: string)
 async function resolveWorkspace(client: Client, args: CliArgs, expectedExploit: boolean): Promise<WorkspaceResolution> {
   if (!args.resumeFromWorkspace) {
     const hostname = sanitizeHostname(args.webUrl);
-    const fallback = `${hostname}_shannon-${Date.now()}`;
+    const fallback = `${hostname}_whitekit-${Date.now()}`;
     const workflowId = selectWorkflowId(
       args.workflowId,
       fallback,
-      new RegExp(`^${escapeRegExp(hostname)}_shannon-\\d+$`),
+      new RegExp(`^${escapeRegExp(hostname)}_whitekit-\\d+$`),
     );
     return {
       workflowId,
@@ -506,12 +506,12 @@ async function resolveWorkspace(client: Client, args: CliArgs, expectedExploit: 
   console.log(`Workspace: ${workspace}\n`);
 
   // If the workspace name already looks like a CLI-generated ID
-  // (ends with _shannon-<digits>), use it directly to avoid double _shannon- suffixes
-  const fallback = /_shannon-\d+$/.test(workspace) ? workspace : `${workspace}_shannon-${Date.now()}`;
+  // (ends with _whitekit-<digits>), use it directly to avoid double _whitekit- suffixes
+  const fallback = /_whitekit-\d+$/.test(workspace) ? workspace : `${workspace}_whitekit-${Date.now()}`;
   const expected =
     fallback === workspace
       ? new RegExp(`^${escapeRegExp(workspace)}$`)
-      : new RegExp(`^${escapeRegExp(workspace)}_shannon-\\d+$`);
+      : new RegExp(`^${escapeRegExp(workspace)}_whitekit-\\d+$`);
   const workflowId = selectWorkflowId(args.workflowId, fallback, expected);
 
   return {
@@ -546,7 +546,7 @@ async function loadOrchestrationConfig(configPath: string | undefined): Promise<
       agenticSast: {
         codePathAvoids,
         codePathFocus,
-        modelSpec: process.env.SHANNON_AI_MODEL?.trim() || DEFAULT_MODEL_SPEC,
+        modelSpec: process.env.WHITEKIT_AI_MODEL?.trim() || DEFAULT_MODEL_SPEC,
         capellaFormatVersion: CAPELLA_FORMAT_VERSION,
         promptSetVersion: CAPELLA_PROMPT_SET_VERSION,
       },
@@ -790,8 +790,8 @@ async function run(): Promise<void> {
 
   // One scan per worker process, so an auth-only or model-validation run is a process-wide fact.
   // The log writers read these to frame the log as a validation rather than a pentest.
-  if (args.authOnly) process.env.SHANNON_AUTH_ONLY = '1';
-  if (args.validateModel) process.env.SHANNON_VALIDATE_MODEL = '1';
+  if (args.authOnly) process.env.WHITEKIT_AUTH_ONLY = '1';
+  if (args.validateModel) process.env.WHITEKIT_VALIDATE_MODEL = '1';
 
   // 2. Connect to Temporal server
   const address = process.env.TEMPORAL_ADDRESS || 'localhost:7233';

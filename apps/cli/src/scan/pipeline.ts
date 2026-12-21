@@ -1,5 +1,5 @@
 /**
- * Static description of the Shannon scan pipeline, plus the worker types the CLI
+ * Static description of the Whitekit scan pipeline, plus the worker types the CLI
  * reads back from Temporal.
  *
  * The CLI cannot import from the worker package, so this mirrors it. Keep in sync with:
@@ -133,7 +133,7 @@ const AGENTIC_SAST_PARENT_KEY = 'agentic-sast';
 
 // Every production activity that is not an agent run must have a row here. describeScan
 // throws on an unmapped activity type, so adding a worker activity without updating this
-// table breaks `shannon status` loudly instead of hiding the new work. The authoritative
+// table breaks `whitekit status` loudly instead of hiding the new work. The authoritative
 // name lists live in apps/worker/src/temporal/worker.ts,
 // apps/worker/src/temporal/reconcile-activity-types.ts, and
 // apps/worker/src/ai/sast/capella/temporal/activity-types.ts.

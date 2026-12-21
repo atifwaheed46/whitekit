@@ -83,7 +83,7 @@ const USAGE_RECORD_SCHEMA_VERSION = 1;
  * confinement-only: they never join the user's avoid rules, prompts, export filtering, input
  * fingerprints, or public configuration.
  */
-const CONFINEMENT_ONLY_DENIED_PATHS: readonly string[] = Object.freeze(['.shannon/**', '.playwright/**']);
+const CONFINEMENT_ONLY_DENIED_PATHS: readonly string[] = Object.freeze(['.whitekit/**', '.playwright/**']);
 
 interface UsageRecordIdentity {
   readonly inputFingerprint: string;

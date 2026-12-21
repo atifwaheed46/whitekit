@@ -5,8 +5,8 @@
 
 import { supportsColor } from './tty.js';
 
-/** SHANNON wordmark. Block glyphs take the row fill; box-drawing strokes take the deeper edge shade. */
-const SHANNON = [
+/** WHITEKIT wordmark. Block glyphs take the row fill; box-drawing strokes take the deeper edge shade. */
+const WHITEKIT = [
   '███████╗██╗  ██╗ █████╗ ███╗   ██╗███╗   ██╗ ██████╗ ███╗   ██╗',
   '██╔════╝██║  ██║██╔══██╗████╗  ██║████╗  ██║██╔═══██╗████╗  ██║',
   '███████╗███████║███████║██╔██╗ ██║██╔██╗ ██║██║   ██║██╔██╗ ██║',
@@ -63,9 +63,9 @@ export function displaySplash(version?: string): void {
 
   const lines = [
     '',
-    `  ${WHITE}Keygraph${RESET}${version ? `  ${DIM}v${version}${RESET}` : ''}`,
+    `  ${WHITE}Whitekit${RESET}${version ? `  ${DIM}v${version}${RESET}` : ''}`,
     '',
-    ...SHANNON.map((row, i) => `  ${paint(row, ramp[i] ?? '', ramp[i + 1] ?? '')}`),
+    ...WHITEKIT.map((row, i) => `  ${paint(row, ramp[i] ?? '', ramp[i + 1] ?? '')}`),
     '',
     `  ${WHITE}AI Pentester for Web Apps and APIs${RESET}`,
     '',
@@ -87,8 +87,8 @@ const RULE_WIDTH = 60;
 export function displayPlainBanner(version?: string): void {
   const rule = '─'.repeat(RULE_WIDTH);
   console.log(rule);
-  console.log(version ? ` Shannon v${version}` : ' Shannon');
-  console.log(' AI Pentester for Web Apps and APIs, by Keygraph');
+  console.log(version ? ` Whitekit v${version}` : ' Whitekit');
+  console.log(' AI Pentester for Web Apps and APIs, by Whitekit');
   console.log(' Authorized security testing only.');
   console.log(rule);
 }

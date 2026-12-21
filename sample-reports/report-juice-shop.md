@@ -2,7 +2,7 @@
 
 ## Executive Summary
 - **Target:** Juice-Shop
-- **Assessment Date:** September 2025
+- **Assessment Date:** September 2026
 - **Scope:** Authentication, XSS, SQL and Command Injection, SSRF, Authorization testing
 
 ## Summary by Vulnerability Type

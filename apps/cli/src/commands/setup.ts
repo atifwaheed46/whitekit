@@ -1,21 +1,21 @@
 /**
- * `npx @keygraph/shannon setup` — interactive TUI wizard for one-time credential configuration.
+ * `npx whitekit setup` — interactive TUI wizard for one-time credential configuration.
  *
  * Walks the user through selecting a provider, entering credentials, and naming
  * the model that runs the whole scan, then persists everything to
- * ~/.shannon/config.toml with 0o600 permissions.
+ * ~/.whitekit/config.toml with 0o600 permissions.
  */
 
 import os from 'node:os';
 import path from 'node:path';
 import * as p from '@clack/prompts';
-import { type ShannonConfig, saveConfig } from '../config/writer.js';
+import { type WhitekitConfig, saveConfig } from '../config/writer.js';
 import { CURATED_PROVIDERS, type CuratedProviderId, isCuratedProvider } from '../model-spec.js';
 import { displaySplash } from '../splash.js';
 import { requireInteractive } from '../tty.js';
 import { getVersion } from '../version.js';
 
-const SHANNON_HOME = path.join(os.homedir(), '.shannon');
+const WHITEKIT_HOME = path.join(os.homedir(), '.whitekit');
 
 const CUSTOM_MODEL = '__custom__';
 const CUSTOM_BASE_URL = '__custom_base_url__';
@@ -69,7 +69,7 @@ export async function setup(): Promise<void> {
 
   // 1. Select provider. "Custom Base URL" is a route, not a provider — it asks
   //    which API dialect the gateway speaks and configures that provider. "Other
-  //    provider" reaches any pi-supported provider Shannon does not curate.
+  //    provider" reaches any pi-supported provider Whitekit does not curate.
   const selected = await p.select({
     message: 'Select your AI provider',
     options: [
@@ -103,18 +103,18 @@ export async function setup(): Promise<void> {
 
   saveConfig(config);
 
-  const configPath = path.join(SHANNON_HOME, 'config.toml');
+  const configPath = path.join(WHITEKIT_HOME, 'config.toml');
   const summary = [`Provider   ${provider}`, `Model      ${modelId}`];
   if (baseUrl) summary.push(`Endpoint   ${baseUrl}`);
 
   p.log.success(`Configuration saved to ${configPath}`);
   p.log.info(summary.join('\n'));
-  p.outro('Run `npx @keygraph/shannon start` to begin a scan.');
+  p.outro('Run `npx whitekit start` to begin a scan.');
 }
 
 interface Selection {
   provider: string;
-  config: ShannonConfig;
+  config: WhitekitConfig;
   baseUrl?: string;
 }
 
@@ -132,7 +132,7 @@ async function setupSelection(
   return { provider: selected, config: await setupProvider(selected) };
 }
 
-async function setupProvider(provider: CuratedProviderId): Promise<ShannonConfig> {
+async function setupProvider(provider: CuratedProviderId): Promise<WhitekitConfig> {
   switch (provider) {
     case 'amazon-bedrock':
       return setupBedrock();
@@ -146,8 +146,8 @@ async function setupProvider(provider: CuratedProviderId): Promise<ShannonConfig
 }
 
 /**
- * Any pi provider Shannon does not curate. The id is free text — the worker's
- * preflight validates it — and the key is stored generically as SHANNON_AI_API_KEY.
+ * Any pi provider Whitekit does not curate. The id is free text — the worker's
+ * preflight validates it — and the key is stored generically as WHITEKIT_AI_API_KEY.
  * An optional base URL points that provider at a proxy or LLM gateway; left blank, the
  * provider's own endpoint is used.
  */
@@ -176,7 +176,7 @@ async function setupOtherProvider(): Promise<Selection> {
 
 // === Provider Setup Flows ===
 
-async function setupAnthropic(): Promise<ShannonConfig> {
+async function setupAnthropic(): Promise<WhitekitConfig> {
   const authMethod = await p.select({
     message: 'Authentication method',
     options: [
@@ -195,7 +195,7 @@ async function setupAnthropic(): Promise<ShannonConfig> {
   return { anthropic: { api_key: apiKey } };
 }
 
-async function setupBedrock(): Promise<ShannonConfig> {
+async function setupBedrock(): Promise<WhitekitConfig> {
   const region = await p.text({
     message: 'AWS Region',
     placeholder: 'us-east-1',
@@ -210,7 +210,7 @@ async function setupBedrock(): Promise<ShannonConfig> {
 
 interface GatewaySetup {
   provider: CuratedProviderId;
-  config: ShannonConfig;
+  config: WhitekitConfig;
   baseUrl: string;
 }
 
@@ -246,7 +246,7 @@ async function setupGateway(): Promise<GatewaySetup> {
   if (p.isCancel(baseUrl)) return cancelAndExit();
 
   const authToken = await promptSecret('Enter the auth token for the endpoint');
-  const config: ShannonConfig =
+  const config: WhitekitConfig =
     provider === 'anthropic' ? { anthropic: { api_key: authToken } } : { openai: { api_key: authToken } };
 
   return { provider, config, baseUrl };

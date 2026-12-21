@@ -34,7 +34,7 @@ export interface MountPair {
  * run folder's top level clean so only the final report is visible. Must match
  * INTERNAL_DIR in the worker package.
  */
-export const INTERNAL_DIR = '.shannon';
+export const INTERNAL_DIR = '.whitekit';
 
 /**
  * Filename of the human-facing PDF report surfaced at the run directory root.

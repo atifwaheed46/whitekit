@@ -49,7 +49,7 @@ export class ActivityMirrorError extends Error {
 
   constructor(activityType: string) {
     super(
-      `This version of the Shannon command line does not recognise part of the running scan\n(${activityType}). Update Shannon, or watch the scan with: shannon logs <workspace>`,
+      `This version of the Whitekit command line does not recognise part of the running scan\n(${activityType}). Update Whitekit, or watch the scan with: whitekit logs <workspace>`,
     );
   }
 }
@@ -199,7 +199,7 @@ export async function requestWorkflowTermination(
   }
 }
 
-/** List currently open Shannon scan workflows through Temporal visibility. */
+/** List currently open Whitekit scan workflows through Temporal visibility. */
 export async function listRunningScanWorkflows(): Promise<readonly RunningScanWorkflow[]> {
   return runLifecycleRpc(async (client) => {
     const workflows: RunningScanWorkflow[] = [];
@@ -235,7 +235,7 @@ export async function describeScan(workflowId: string): Promise<ScanDescription 
       // exception text from inside the activity, which this client has no way to vet
       // before painting it into a terminal. Only its presence is kept; the boolean feeds
       // a fixed sentence downstream (see safeFailureDetail), and the real detail stays
-      // one `shannon logs` away.
+      // one `whitekit logs` away.
       // NOTE: the proto decoder writes an absent lastFailure as null, not undefined, so a
       // loose check is what distinguishes a healthy attempt from a failed one.
       const lastFailure = pending.lastFailure == null ? undefined : 'This activity attempt failed.';
