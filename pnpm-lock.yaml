@@ -84,15 +84,9 @@ importers:
       js-yaml:
         specifier: ^4.1.0
         version: 4.1.1
-      openai:
-        specifier: ^7.74.0
-        version: 7.74.0(@aws-sdk/credential-provider-node@3.972.92)(@smithy/signature-v4@5.7.5)(google-auth-library@10.7.0)(undici@8.12.3)(ws@8.21.0)(zod@4.6.7)
       typebox:
         specifier: 1.1.38
         version: 1.1.38
-      zod:
-        specifier: ^4.6.7
-        version: 4.6.7
       zx:
         specifier: ^8.0.0
         version: 8.8.5
@@ -1561,33 +1555,6 @@ packages:
       '@smithy/hash-node':
         optional: true
       '@smithy/signature-v4':
-        optional: true
-      undici:
-        optional: true
-      ws:
-        optional: true
-      zod:
-        optional: true
-
-  openai@7.74.0:
-    resolution: {integrity: sha512-oXCaHYpjeG8YjWS6IwO885iX3895x+b7Dfbo2McTyuhMVjPJVvhy8ptjk3jlVYjRE8Pw6Z19UoDhtLfimzrQww==}
-    engines: {node: '>=22.0.0'}
-    peerDependencies:
-      '@aws-sdk/credential-provider-node': '>=3.972.0 <4'
-      '@smithy/hash-node': '>=4.3.0 <5'
-      '@smithy/signature-v4': '>=5.4.0 <6'
-      google-auth-library: '>=9.15.1 <12'
-      undici: '>=5 <9'
-      ws: ^8.21.0
-      zod: ^3.25 || ^4.0
-    peerDependenciesMeta:
-      '@aws-sdk/credential-provider-node':
-        optional: true
-      '@smithy/hash-node':
-        optional: true
-      '@smithy/signature-v4':
-        optional: true
-      google-auth-library:
         optional: true
       undici:
         optional: true
@@ -3725,15 +3692,6 @@ snapshots:
     optionalDependencies:
       '@aws-sdk/credential-provider-node': 3.972.92
       '@smithy/signature-v4': 5.7.5
-      undici: 8.12.3
-      ws: 8.21.0
-      zod: 4.6.7
-
-  openai@7.74.0(@aws-sdk/credential-provider-node@3.972.92)(@smithy/signature-v4@5.7.5)(google-auth-library@10.7.0)(undici@8.12.3)(ws@8.21.0)(zod@4.6.7):
-    optionalDependencies:
-      '@aws-sdk/credential-provider-node': 3.972.92
-      '@smithy/signature-v4': 5.7.5
-      google-auth-library: 10.7.0
       undici: 8.12.3
       ws: 8.21.0
       zod: 4.6.7

@@ -1,5 +1,5 @@
 {
-  "name": "whitekit",
+  "name": "shannon",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -24,6 +24,5 @@
       "@swc/core",
       "protobufjs"
     ]
-  },
-  "description": "WhiteKit - CLI-first autonomous supply-chain + white-box AppSec security engine"
+  }
 }

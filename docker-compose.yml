@@ -1,11 +1,11 @@
 networks:
   default:
-    name: whitekit-net
+    name: shannon-net
 
 services:
   temporal:
     image: temporalio/temporal:1.10.1
-    container_name: whitekit-temporal
+    container_name: shannon-temporal
     command: ["server", "start-dev", "--db-filename", "/home/temporal/temporal.db", "--ip", "0.0.0.0"]
     ports:
       - "127.0.0.1:7233:7233"   # gRPC
