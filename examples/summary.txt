@@ -1,1 +1,0 @@
-This synthetic case uses invented observations to exercise the review and report commands. It does not describe a real vulnerability.
