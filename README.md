@@ -84,7 +84,7 @@ Use `npx whitekit help` or `./whitekit help` for the full command list.
 
 The main configuration file is YAML. It supports:
 
-- Authentication and login state
+- Authentication and login state  
 - URL and source-code rules
 - Exploit enable/disable
 - Agentic SAST
@@ -132,4 +132,4 @@ Whitekit is licensed under the GNU Affero General Public License v3.0. See [LICE
 ## Support
 
 - [Report an issue](https://github.com/atifwaheed46/whitekit/issues)
-- [View source](https://github.com/atifwaheed46/whitekit)
+- [View source](https://github.com/atifwaheed46/whitekit)   
