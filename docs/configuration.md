@@ -124,6 +124,22 @@ Agentic static analysis reads the repository for vulnerabilities before the pent
 exploitation phase. It adds model time and cost. If it fails, the pentest continues without its findings and the scan
 finishes as "partial".
 
+## Supply-chain preflight
+
+Supply-chain detection is optional and off by default:
+
+```yaml
+supply_chain:
+  enabled: "true"
+  mode: "detect"
+```
+
+`mode` accepts `detect` or `detect-and-remove`. Detect-only is recommended first; it reports suspicious
+third-party package lifecycle scripts without changing repository files. Detect-and-remove creates a
+temporary repair copy and removes confirmed direct dependencies with package scripts disabled.
+
+See [Supply-chain preflight](supply-chain.md) for the full usage and safety guide.
+
 ## Report Options
 
 | Key | Effect |

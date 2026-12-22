@@ -9,7 +9,7 @@ import type {
   CapellaStage,
   SarifRef,
 } from '../ai/sast/types.js';
-import type { VulnClass } from '../types/config.js';
+import type { SupplyChainInput, VulnClass } from '../types/config.js';
 import type { ErrorCode } from '../types/errors.js';
 import type { AgentMetrics } from '../types/metrics.js';
 import type { ReconciliationClass } from '../types/reconciliation.js';
@@ -21,6 +21,8 @@ import type {
   StoredPdfProvenance,
 } from '../types/run-state.js';
 import type { WorkflowFailureType } from '../types/workflow-failures.js';
+
+export type { SupplyChainInput } from '../types/config.js';
 
 /**
  * The serializable slice of Capella's configuration passed across the Temporal workflow
@@ -34,6 +36,15 @@ export interface AgenticSastInput {
   readonly modelSpec: string;
   readonly capellaFormatVersion: string;
   readonly promptSetVersion: string;
+}
+
+/** Result returned by the supply-chain activity to the workflow. */
+export interface SupplyChainPreflightResult {
+  readonly repoPath: string;
+  readonly reportPath: string;
+  readonly status: 'clean' | 'findings' | 'removed';
+  readonly findingCount: number;
+  readonly removedCount: number;
 }
 
 /**
@@ -105,6 +116,7 @@ export interface PipelineInput {
   auditDir?: string; // Override audit log directory (default: './workspaces')
   promptDir?: string; // Override prompt template directory
   agenticSast?: AgenticSastInput;
+  supplyChain?: SupplyChainInput;
   sastSarif?: SarifRef;
   customerOutputPath?: string; // Stable mounted path for final customer copies only
   checkpointsEnabled?: boolean; // Enable checkpoint activities (default: false)

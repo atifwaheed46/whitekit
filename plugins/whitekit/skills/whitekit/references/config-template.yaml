@@ -13,6 +13,12 @@ description: "<one sentence: stack, environment (local / staging), anything the 
 # agentic_sast:
 #   enabled: "true"
 
+# Supply-chain preflight (optional, default off). Detect-only is recommended first.
+# It reports suspicious npm/pnpm lifecycle scripts without changing repository files.
+# supply_chain:
+#   enabled: "true"
+#   mode: "detect"                 # detect | detect-and-remove
+
 # Analysis only, no exploitation (optional, default "true").
 # exploit: "false"
 

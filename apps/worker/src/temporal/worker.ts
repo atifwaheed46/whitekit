@@ -86,6 +86,7 @@ import {
   runReportAgent,
   runSsrfExploitAgent,
   runSsrfVulnAgent,
+  runSupplyChainPreflight,
   runXssExploitAgent,
   runXssVulnAgent,
   saveCheckpoint,
@@ -94,7 +95,13 @@ import {
   syncPlaywrightStealthConfig,
 } from './activities.js';
 import { createReconciliationActivityRegistry } from './reconcile-activities.js';
-import type { AgenticSastInput, PipelineInput, PipelineProgress, PipelineState } from './shared.js';
+import type {
+  AgenticSastInput,
+  PipelineInput,
+  PipelineProgress,
+  PipelineState,
+  SupplyChainInput,
+} from './shared.js';
 
 dotenv.config();
 
@@ -149,6 +156,7 @@ export const PENTEST_ACTIVITY_NAMES = Object.freeze([
   'runMiscellaneousExploitAgent',
   'runReportAgent',
   'runPreflightValidation',
+  'runSupplyChainPreflight',
   'runCyberAccessVerification',
   'runAuthenticationValidation',
   'initDeliverableGit',
@@ -190,6 +198,7 @@ export const pentestActivities = Object.freeze({
   runMiscellaneousExploitAgent,
   runReportAgent,
   runPreflightValidation,
+  runSupplyChainPreflight,
   runCyberAccessVerification,
   runAuthenticationValidation,
   initDeliverableGit,
@@ -526,6 +535,7 @@ async function resolveWorkspace(client: Client, args: CliArgs, expectedExploit: 
 
 interface OrchestrationConfig {
   agenticSast?: AgenticSastInput;
+  supplyChain?: SupplyChainInput;
   exploit?: boolean;
 }
 
@@ -551,6 +561,7 @@ async function loadOrchestrationConfig(configPath: string | undefined): Promise<
         promptSetVersion: CAPELLA_PROMPT_SET_VERSION,
       },
     }),
+    ...(distributed.supplyChain && { supplyChain: distributed.supplyChain }),
     exploit: distributed.exploit,
   };
 }
@@ -615,6 +626,7 @@ function buildPipelineInput(
     ...(workspace.terminatedWorkflows.length > 0 && { terminatedWorkflows: workspace.terminatedWorkflows }),
     ...(args.customerOutputPath !== undefined && { customerOutputPath: args.customerOutputPath }),
     ...(orchestration.agenticSast !== undefined && { agenticSast: orchestration.agenticSast }),
+    ...(orchestration.supplyChain !== undefined && { supplyChain: orchestration.supplyChain }),
     ...(orchestration.exploit !== undefined && { exploit: orchestration.exploit }),
     ...(args.authOnly && { authOnly: true }),
     ...(args.validateModel && { validateModel: true }),

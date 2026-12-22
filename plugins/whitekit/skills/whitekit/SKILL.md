@@ -68,6 +68,19 @@ Then run the safety confirmation above.
 
 Skip this for an unauthenticated scan with no rules. Otherwise copy [references/config-template.yaml](references/config-template.yaml) to a file outside the target repo, such as `~/.whitekit/configs/<workspace>.yaml`, and fill it in. Leave credential values as placeholders and ask the user to type them into the file themselves. Remind them not to commit it. Login flow steps must use the exact field labels and button text from the login page.
 
+Optional supply-chain preflight:
+
+```yaml
+supply_chain:
+  enabled: "true"
+  mode: "detect"
+```
+
+Use `detect` first. It reports suspicious npm/pnpm lifecycle scripts without changing repository files.
+Use `detect-and-remove` only when the user explicitly asks for repair; it edits a temporary copy and
+removes confirmed direct dependencies with package scripts disabled. Read the full
+[supply-chain guide](references/llms-full.txt) before recommending repair.
+
 ### 4. Validate before the long run
 
 These are cheap and catch most failures before an hour-long scan:

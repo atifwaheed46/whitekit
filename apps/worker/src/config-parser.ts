@@ -701,6 +701,9 @@ export const distributeConfig = (config: Config | null): DistributedConfig => {
     authentication: authentication ? sanitizeAuthentication(authentication) : null,
     description,
     ...(config?.agentic_sast?.enabled === 'true' && { agenticSast: true as const }),
+    ...(config?.supply_chain?.enabled === 'true' && {
+      supplyChain: { mode: config.supply_chain.mode ?? 'detect' },
+    }),
     exploit,
     report,
     rules_of_engagement,

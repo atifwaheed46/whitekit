@@ -122,6 +122,7 @@ See [Development](docs/development.md) and [Workspaces](docs/workspaces.md).
 - [Development](docs/development.md)
 - [Platforms](docs/platforms.md)
 - [Safety](docs/safety.md)
+- [Supply-chain preflight](docs/supply-chain.md)
 - [Workspaces](docs/workspaces.md)
 - [Coverage roadmap](docs/coverage-roadmap.md)
 

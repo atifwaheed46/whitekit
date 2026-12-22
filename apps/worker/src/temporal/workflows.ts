@@ -170,6 +170,13 @@ const authValidationActs = proxyActivities<typeof activities>({
   cancellationType: ActivityCancellationType.TRY_CANCEL,
 });
 
+const supplyChainActs = proxyActivities<typeof activities>({
+  startToCloseTimeout: '10 minutes',
+  heartbeatTimeout: '2 minutes',
+  retry: SHORT_RETRY,
+  cancellationType: ActivityCancellationType.TRY_CANCEL,
+});
+
 // From here down, every proxied namespace mutates durable, git-checkpointed state (report
 // progress, reconciliation artifacts, finalization). They use WAIT_CANCELLATION_COMPLETED so a
 // cancelled scan lets an in-flight write finish cleanly instead of racing a mid-commit abort;
@@ -484,6 +491,7 @@ export async function pentestPipeline(input: PipelineInput): Promise<PipelineSta
     ...(input.configPath !== undefined && { configPath: input.configPath }),
     ...(input.pipelineTestingMode !== undefined && { pipelineTestingMode: input.pipelineTestingMode }),
     ...(input.configYAML !== undefined && { configYAML: input.configYAML }),
+    ...(input.supplyChain !== undefined && { supplyChain: input.supplyChain }),
     ...(input.deliverablesSubdir !== undefined && { deliverablesSubdir: input.deliverablesSubdir }),
     ...(input.auditDir !== undefined && { auditDir: input.auditDir }),
     ...(input.promptDir !== undefined && { promptDir: input.promptDir }),
@@ -1418,6 +1426,15 @@ export async function pentestPipeline(input: PipelineInput): Promise<PipelineSta
       state.summary = computeSummary(state, usageAccountingComplete());
       await deterministicActs.logWorkflowComplete(activityInput, toWorkflowSummary(state, 'completed'));
       return state;
+    }
+
+    if (input.supplyChain !== undefined) {
+      const result = await runOperation(
+        'supply-chain',
+        'Supply-chain preflight',
+        () => supplyChainActs.runSupplyChainPreflight(activityInput),
+      );
+      activityInput.repoPath = result.repoPath;
     }
 
     await deterministicActs.initDeliverableGit(activityInput);

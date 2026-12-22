@@ -74,11 +74,21 @@ export interface AgenticSastConfig {
   enabled: 'true' | 'false';
 }
 
+export interface SupplyChainConfig {
+  enabled: 'true' | 'false';
+  mode?: 'detect' | 'detect-and-remove';
+}
+
+export interface SupplyChainInput {
+  readonly mode: 'detect' | 'detect-and-remove';
+}
+
 export interface Config {
   rules?: Rules;
   authentication?: Authentication;
   description?: string;
   agentic_sast?: AgenticSastConfig;
+  supply_chain?: SupplyChainConfig;
   exploit?: 'true' | 'false';
   report?: ReportConfig;
   rules_of_engagement?: string;
@@ -94,6 +104,8 @@ export interface DistributedConfig {
   description: string;
   /** Present only when Capella is enabled. */
   agenticSast?: true;
+  /** Present only when supply-chain detection is enabled. */
+  supplyChain?: SupplyChainInput;
   exploit: boolean;
   report: DistributedReportConfig;
   rules_of_engagement: string;

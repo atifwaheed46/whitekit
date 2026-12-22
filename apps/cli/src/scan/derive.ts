@@ -364,11 +364,11 @@ function agenticSastPhase(operations: readonly DerivedAgent[]): DerivedPhase | u
 }
 
 /** Preflight rows shown at the top of the tree, in run order. Each is its own single-line phase. */
-const PREFLIGHT_ROW_KEYS = ['preflight', 'cyber-access'] as const;
+const PREFLIGHT_ROW_KEYS = ['preflight', 'cyber-access', 'supply-chain'] as const;
 
 /**
- * The two preflight gates the worker persists — the preflight checks and the cyber-access verification —
- * as top-of-tree rows. Each appears once its stage is recorded (running, then done or failed); a
+ * The preflight gates the worker persists — checks, cyber-access verification, and optional
+ * supply-chain detection — as top-of-tree rows. Each appears once its stage is recorded (running, then done or failed); a
  * run that never reaches a gate simply omits its row.
  */
 function preflightPhases(operations: readonly DerivedAgent[]): DerivedPhase[] {

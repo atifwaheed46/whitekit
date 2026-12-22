@@ -138,6 +138,24 @@
       "required": ["enabled"],
       "additionalProperties": false
     },
+    "supply_chain": {
+      "type": "object",
+      "description": "Optional supply-chain preflight. Off by default. Detect-only mode reports suspicious third-party packages without changing the repository. Detect-and-remove mode creates a mutable repair copy and removes confirmed direct dependencies before the main pentest.",
+      "properties": {
+        "enabled": {
+          "type": "string",
+          "enum": ["true", "false"],
+          "description": "Set to \"true\" to run the supply-chain preflight. Defaults to \"false\"."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["detect", "detect-and-remove"],
+          "description": "Detection only, or detection plus repair of confirmed direct dependencies. Defaults to \"detect\"."
+        }
+      },
+      "required": ["enabled"],
+      "additionalProperties": false
+    },
     "exploit": {
       "type": "string",
       "enum": ["true", "false"],
@@ -196,6 +214,7 @@
     { "required": ["authentication", "rules"] },
     { "required": ["description"] },
     { "required": ["agentic_sast"] },
+    { "required": ["supply_chain"] },
     { "required": ["exploit"] },
     { "required": ["report"] },
     { "required": ["rules_of_engagement"] }

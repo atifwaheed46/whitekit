@@ -43,6 +43,10 @@ export enum ErrorCode {
   MODEL_NOT_FOUND = 'MODEL_NOT_FOUND',
   MODEL_CONFIG_INVALID = 'MODEL_CONFIG_INVALID',
   PROVIDER_CYBER_ACCESS_REQUIRED = 'PROVIDER_CYBER_ACCESS_REQUIRED',
+
+  // Supply-chain preflight errors
+  SUPPLY_CHAIN_DETECTION_FAILED = 'SUPPLY_CHAIN_DETECTION_FAILED',
+  SUPPLY_CHAIN_REPAIR_FAILED = 'SUPPLY_CHAIN_REPAIR_FAILED',
 }
 
 export type PentestErrorType = 'config' | 'network' | 'prompt' | 'filesystem' | 'validation' | 'unknown';

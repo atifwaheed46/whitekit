@@ -350,6 +350,10 @@ function classifyByErrorCode(
     case ErrorCode.TARGET_UNREACHABLE:
       return { type: 'InvalidTargetError', retryable: false };
 
+    case ErrorCode.SUPPLY_CHAIN_DETECTION_FAILED:
+    case ErrorCode.SUPPLY_CHAIN_REPAIR_FAILED:
+      return { type: 'PermanentError', retryable: false };
+
     default:
       return { type: 'UnknownError', retryable: retryableFromError };
   }

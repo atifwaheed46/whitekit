@@ -7,6 +7,7 @@
 - [README](https://github.com/atifwaheed46/whitekit/blob/main/README.md): project overview, quick start, architecture, and safety
 - [AI providers](https://github.com/atifwaheed46/whitekit/blob/main/docs/ai-providers.md): provider credentials, models, gateways, and local models
 - [Configuration](https://github.com/atifwaheed46/whitekit/blob/main/docs/configuration.md): YAML configuration and report options
+- [Supply-chain preflight](https://github.com/atifwaheed46/whitekit/blob/main/docs/supply-chain.md): optional package detection and repair
 - [Development](https://github.com/atifwaheed46/whitekit/blob/main/docs/development.md): repository structure and development commands
 - [Platforms](https://github.com/atifwaheed46/whitekit/blob/main/docs/platforms.md): Docker, WSL2, and host forwarding
 - [Safety](https://github.com/atifwaheed46/whitekit/blob/main/docs/safety.md): authorization and testing boundaries

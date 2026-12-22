@@ -57,6 +57,7 @@ import { renderFindingsFromQueues } from '../services/findings-renderer.js';
 import { executeGitCommandWithRetry } from '../services/git-manager.js';
 import { pdfProvenanceIsCurrent } from '../services/pdf-renderer.js';
 import { runPreflightChecks } from '../services/preflight.js';
+import { runSupplyChainPreflight as runSupplyChainPreflightService } from '../services/supply-chain.js';
 import { formatVulnClassScope } from '../services/prompt-manager.js';
 import type { ExploitationDecision, VulnType } from '../services/queue-validation.js';
 import {
@@ -85,7 +86,7 @@ import { validateAuthentication } from '../services/validate-authentication.js';
 import { AGENTS } from '../session-manager.js';
 import type { ActivityLogger } from '../types/activity-logger.js';
 import type { AgentName } from '../types/agents.js';
-import type { ContainerConfig, VulnClass } from '../types/config.js';
+import type { ContainerConfig, SupplyChainInput, VulnClass } from '../types/config.js';
 import { ErrorCode } from '../types/errors.js';
 import type { ReconciliationClass } from '../types/reconciliation.js';
 import { isErr } from '../types/result.js';
@@ -121,6 +122,7 @@ import type {
   ReconciliationActivityResult,
   ResumeState,
   SurfaceReportActivityResult,
+  SupplyChainPreflightResult,
 } from './shared.js';
 
 // Max lengths to prevent Temporal protobuf buffer overflow
@@ -155,6 +157,7 @@ export interface ActivityInput {
   auditDir?: string;
   promptDir?: string;
   sastSarifPath?: string;
+  supplyChain?: SupplyChainInput;
 
   /** Fixed workflow-resolved scope supplied to every agent prompt. */
   analysisClasses?: readonly VulnClass[];
@@ -867,6 +870,7 @@ export async function runPreflightValidation(input: ActivityInput): Promise<void
         truncateStackTrace(failure);
         throw failure;
       }
+
     }
 
     logger.info('Preflight validation passed');
@@ -882,6 +886,68 @@ export async function runPreflightValidation(input: ActivityInput): Promise<void
     const failure = ApplicationFailure.nonRetryable(message, classified.type, [
       { phase: 'preflight', attemptNumber, elapsed: Date.now() - startTime },
     ]);
+    truncateStackTrace(failure);
+    throw failure;
+  } finally {
+    clearInterval(heartbeatInterval);
+  }
+}
+
+/** Optional deterministic supply-chain preflight, before the main pentest agents. */
+export async function runSupplyChainPreflight(input: ActivityInput): Promise<SupplyChainPreflightResult> {
+  if (!input.supplyChain) {
+    throw ApplicationFailure.nonRetryable(
+      'Supply-chain preflight was invoked without configuration.',
+      'ConfigurationError',
+    );
+  }
+
+  const startTime = Date.now();
+  const attemptNumber = Context.current().info.attempt;
+  const heartbeatInterval = setInterval(() => {
+    heartbeat({
+      phase: 'supply-chain',
+      elapsedSeconds: Math.floor((Date.now() - startTime) / 1000),
+      attempt: attemptNumber,
+    });
+  }, HEARTBEAT_INTERVAL_MS);
+
+  try {
+    const logger = createActivityLogger();
+    const result = await runSupplyChainPreflightService({
+      repoPath: input.repoPath,
+      sessionId: input.sessionId,
+      config: input.supplyChain,
+      logger,
+      ...(input.auditDir !== undefined && { auditDir: input.auditDir }),
+    });
+
+    if (isErr(result)) {
+      const classified = classifyErrorForTemporal(result.error);
+      const failure = ApplicationFailure.nonRetryable(
+        truncateErrorMessage(result.error.message),
+        classified.type,
+        [{ phase: 'supply-chain', attemptNumber, elapsed: Date.now() - startTime }],
+      );
+      truncateStackTrace(failure);
+      throw failure;
+    }
+
+    logger.info('Supply-chain preflight passed', {
+      status: result.value.status,
+      findingCount: result.value.findingCount,
+      removedCount: result.value.removedCount,
+    });
+    return result.value;
+  } catch (error) {
+    if (error instanceof ApplicationFailure) throw error;
+    const classified = classifyErrorForTemporal(error);
+    const rawMessage = error instanceof Error ? error.message : String(error);
+    const failure = ApplicationFailure.nonRetryable(
+      truncateErrorMessage(rawMessage),
+      classified.type,
+      [{ phase: 'supply-chain', attemptNumber, elapsed: Date.now() - startTime }],
+    );
     truncateStackTrace(failure);
     throw failure;
   } finally {
