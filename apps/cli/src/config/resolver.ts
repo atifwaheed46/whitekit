@@ -46,6 +46,9 @@ const CONFIG_MAP: readonly ConfigMapping[] = [
   // xAI
   { env: 'XAI_API_KEY', toml: 'xai.api_key', type: 'string' },
 
+  // DeepSeek
+  { env: 'DEEPSEEK_API_KEY', toml: 'deepseek.api_key', type: 'string' },
+
   // Bedrock
   { env: 'AWS_REGION', toml: 'bedrock.region', type: 'string' },
   { env: 'AWS_BEARER_TOKEN_BEDROCK', toml: 'bedrock.token', type: 'string' },
@@ -59,6 +62,7 @@ const PROVIDER_SECTIONS: Readonly<Record<CuratedProviderId, string>> = {
   anthropic: 'anthropic',
   openai: 'openai',
   xai: 'xai',
+  deepseek: 'deepseek',
   'amazon-bedrock': 'bedrock',
 };
 

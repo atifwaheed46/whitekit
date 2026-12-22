@@ -15,6 +15,7 @@ The provider half decides where the request goes, which credential is used, and 
 | Anthropic | `anthropic` | `WHITEKIT_AI_API_KEY` (or `CLAUDE_CODE_OAUTH_TOKEN`) |
 | OpenAI | `openai` | `WHITEKIT_AI_API_KEY` |
 | xAI | `xai` | `WHITEKIT_AI_API_KEY` |
+| DeepSeek | `deepseek` | `DEEPSEEK_API_KEY` |
 | AWS Bedrock | `amazon-bedrock` | `AWS_REGION` and `AWS_BEARER_TOKEN_BEDROCK` |
 
 > [!WARNING]
@@ -22,7 +23,7 @@ The provider half decides where the request goes, which credential is used, and 
 
 `WHITEKIT_AI_API_KEY` holds the key for whichever provider `WHITEKIT_AI_MODEL` names. Bedrock is the exception — it authenticates through its `AWS_` variables only. If `WHITEKIT_AI_MODEL` is unset, Whitekit uses `anthropic:claude-sonnet-4-6`.
 
-Anthropic, OpenAI, and xAI also accept their native variables (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `XAI_API_KEY`); if one of those is set, it is used instead of `WHITEKIT_AI_API_KEY`.
+Anthropic, OpenAI, xAI, and DeepSeek also accept their native variables (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `XAI_API_KEY`, `DEEPSEEK_API_KEY`); if one of those is set, it is used instead of `WHITEKIT_AI_API_KEY`.
 
 Whitekit forwards only the selected provider's credential into the scan container. Keys for other providers stay on your machine.
 
@@ -75,6 +76,7 @@ These are the models `npx whitekit setup` offers, best-first. They are suggestio
 | `anthropic` | `claude-sonnet-5`, `claude-opus-5`, `claude-sonnet-4-6`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-haiku-4-5-20251001` |
 | `openai` | `gpt-6-sol`, `gpt-5.6-sol`, `gpt-5.5`, `gpt-5.4` |
 | `xai` | `grok-4.7` (unsupported for now, see [Cyber safeguards](#cyber-safeguards-do-this-before-your-first-scan)) |
+| `deepseek` | `deepseek-flash` |
 | `amazon-bedrock` | `us.anthropic.claude-sonnet-4-6`, `us.anthropic.claude-opus-4-8`, `us.anthropic.claude-opus-4-7` |
 
 Bedrock IDs are region-prefixed and must be enabled in your account, so the ID that works for you may differ from the one listed here.
@@ -103,6 +105,15 @@ xAI (unsupported for now, see [Cyber safeguards](#cyber-safeguards-do-this-befor
 export WHITEKIT_AI_API_KEY=xai-...
 export WHITEKIT_AI_MODEL=xai:grok-4.7
 ```
+
+DeepSeek:
+
+```bash
+export DEEPSEEK_API_KEY=your-api-key
+export WHITEKIT_AI_MODEL=deepseek:deepseek-flash
+```
+
+`deepseek-flash` is the Pi model ID for DeepSeek V4.1 Flash. It uses the direct DeepSeek API at `https://api.deepseek.com`.
 
 Source-build mode reads the same variables from a `.env` file.
 

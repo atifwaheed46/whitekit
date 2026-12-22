@@ -12,6 +12,7 @@ export interface WhitekitConfig {
   anthropic?: { api_key?: string; oauth_token?: string };
   openai?: { api_key?: string };
   xai?: { api_key?: string };
+  deepseek?: { api_key?: string };
   bedrock?: { region?: string; token?: string };
   /** Generic credential for any provider Whitekit does not curate. Maps to WHITEKIT_AI_API_KEY. */
   provider?: { api_key?: string };
