@@ -39,6 +39,10 @@ const SAFE_ERROR_MESSAGES: Readonly<Record<ErrorCode, string>> = {
   [ErrorCode.MODEL_CONFIG_INVALID]: 'The model configuration file could not be used.',
   [ErrorCode.PROVIDER_CYBER_ACCESS_REQUIRED]:
     'The AI provider declined the security workload; your organization needs cyber-access approval.',
+  [ErrorCode.SUPPLY_CHAIN_DETECTION_FAILED]:
+    'The supply-chain preflight could not inspect the repository.',
+  [ErrorCode.SUPPLY_CHAIN_REPAIR_FAILED]:
+    'The supply-chain repair could not be verified.',
 };
 
 const ERROR_CATEGORIES = new Set<PentestErrorType>([
