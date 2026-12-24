@@ -67,7 +67,7 @@ export function displaySplash(version?: string): void {
     '',
     ...WHITEKIT.map((row, i) => `  ${paint(row, ramp[i] ?? '', ramp[i + 1] ?? '')}`),
     '',
-    `  ${WHITE}AI Pentester for Web Apps and APIs${RESET}`,
+    `  ${WHITE}AI Pentester and Supply-Chain Security for Web Apps and APIs${RESET}`,
     '',
     `  ${GRAY}-Authorized Security Testing Only-${RESET}`,
     '',
@@ -88,7 +88,7 @@ export function displayPlainBanner(version?: string): void {
   const rule = '─'.repeat(RULE_WIDTH);
   console.log(rule);
   console.log(version ? ` Whitekit v${version}` : ' Whitekit');
-  console.log(' AI Pentester for Web Apps and APIs, by Whitekit');
+  console.log(' AI Pentester and Supply-Chain Security for Web Apps and APIs, by Whitekit');
   console.log(' Authorized security testing only.');
   console.log(rule);
 }

@@ -1,6 +1,6 @@
 ---
 name: whitekit
-description: Run Whitekit, an open-source AI pentester, against a web app or API the user is authorized to test. Use to start, monitor, or stop a Whitekit scan, or to read and fix the findings in its report.
+description: Run Whitekit, an open-source AI pentester and supply-chain security tool, against a web app or API the user is authorized to test. Use to start, monitor, or stop a Whitekit scan, or to read and fix the findings in its report.
 license: AGPL-3.0
 metadata:
   author: atifwaheed46
@@ -9,7 +9,7 @@ metadata:
 
 # Whitekit
 
-Whitekit is an open-source (AGPL-3.0) autonomous AI pentester for web apps and APIs. It reads the target's source code, then attacks the running app to prove what is exploitable: injection, XSS, SSRF, broken authentication, and broken authorization. You drive it through its CLI, `npx whitekit@latest`, in the user's shell. A full run takes about 1 to 1.5 hours and bills model usage to the user's own provider account.
+Whitekit is an open-source (AGPL-3.0) autonomous AI pentester and supply-chain security tool for web apps and APIs. It reads the target's source code, checks third-party package lifecycle scripts, then attacks the running app to prove what is exploitable: injection, XSS, SSRF, broken authentication, and broken authorization. You drive it through its CLI, `npx whitekit@latest`, in the user's shell. A full run takes about 1 to 1.5 hours and bills model usage to the user's own provider account.
 
 ## Safety rules (always apply)
 

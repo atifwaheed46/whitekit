@@ -2,19 +2,20 @@
 
 <div align="center">
 
-<img src="./assets/whitekit-banner-light.png" alt="Whitekit - AI Pentester for Web Apps and APIs" width="100%">
+<img src="./assets/whitekit-banner-light.png" alt="Whitekit - AI Pentester and Supply-Chain Security for Web Apps and APIs" width="100%">
 
-**Whitekit is an autonomous, source-aware AI penetration-testing agent for web applications and APIs.**
+**Whitekit is an autonomous AI pentester and supply-chain security tool for web applications and APIs.**
 
 </div>
 
-Whitekit analyzes application source code, maps attack paths, and uses browser and command-line tooling to verify vulnerabilities with real exploitation. It produces a report only for vulnerabilities that can be proven.
+Whitekit analyzes application source code, checks third-party package lifecycle scripts, maps attack paths, and uses browser and command-line tooling to verify vulnerabilities with real exploitation. It produces a report only for vulnerabilities that can be proven.
 
 This repository is the self-hosted Whitekit project: the CLI, worker, workflow engine, prompts, report renderer, Docker setup, and plugin assets.
 
 ## What Whitekit does
 
 - Builds an architectural baseline from application source code
+- Checks npm and pnpm packages for suspicious lifecycle scripts
 - Maps the target's attack surface
 - Runs parallel vulnerability analysis for injection, XSS, authentication, authorization, and SSRF
 - Executes controlled exploitation when enabled

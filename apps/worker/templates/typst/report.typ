@@ -16,7 +16,7 @@
 #let assessment-status = if coverage.status == "partial" { "Completed with limitations" } else { "Complete" }
 
 #let tester-override = sys.inputs.at("tester", default: "Whitekit")
-#let brand = sys.inputs.at("brand", default: "Whitekit | AI Pentester by Whitekit")
+#let brand = sys.inputs.at("brand", default: "Whitekit | AI Pentester and Supply-Chain Security by Whitekit")
 #let whitekit-url = "https://github.com/atifwaheed46/whitekit/?utm_source=whitekit&utm_medium=product&utm_campaign=whitekit_oss_2026q4&utm_content=pdf_report"
 
 // ---------- Palette ---------------------------------------------------------

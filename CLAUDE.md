@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-AI-powered penetration testing agent for defensive security analysis. Automates vulnerability assessment by combining reconnaissance tools with AI-powered code analysis.
+AI-powered penetration-testing and supply-chain security agent for defensive security analysis. Automates vulnerability assessment and third-party package lifecycle-script detection by combining reconnaissance tools with AI-powered code analysis.
 
 ## Commands
 

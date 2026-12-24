@@ -1,5 +1,5 @@
 /**
- * Whitekit CLI — AI Pentester for Web Apps and APIs
+ * Whitekit CLI — AI Pentester and Supply-Chain Security for Web Apps and APIs
  *
  * Unified CLI supporting two modes:
  *   Local mode: Run from cloned repo — builds locally, mounts prompts, uses ./workspaces/
@@ -141,7 +141,7 @@ function showHelp(withSplash: boolean): void {
   const mode = getMode();
   const prefix = commandPrefix();
 
-  const header = withSplash ? '' : '\nWhitekit — AI Pentester by Whitekit\n';
+  const header = withSplash ? '' : '\nWhitekit — AI Pentester and Supply-Chain Security by Whitekit\n';
   const firstScan = stdoutIsTerminal() ? `\n${renderFirstScanBox(prefix)}\n` : '';
 
   console.log(`${header}${firstScan}
@@ -171,7 +171,7 @@ Docs & source: https://github.com/atifwaheed46/whitekit
 function showSetupPrompt(): void {
   const prefix = commandPrefix();
   console.log(`
-Welcome to Whitekit — AI Pentester by Whitekit
+Welcome to Whitekit — AI Pentester and Supply-Chain Security by Whitekit
 
 No credentials configured yet. To get started, run:
 

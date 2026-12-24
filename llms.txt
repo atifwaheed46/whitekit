@@ -1,6 +1,6 @@
 # Whitekit
 
-> Whitekit is an autonomous, source-aware AI penetration-testing project for web applications and APIs. This repository contains the CLI, worker, Temporal workflow, prompts, report pipeline, Docker setup, and coding-agent plugin.
+> Whitekit is an autonomous AI pentester and supply-chain security project for web applications and APIs. This repository contains the CLI, worker, Temporal workflow, prompts, report pipeline, Docker setup, and coding-agent plugin.
 
 ## Start here
 

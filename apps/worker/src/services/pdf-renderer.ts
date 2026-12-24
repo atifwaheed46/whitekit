@@ -54,7 +54,7 @@ export interface RenderReportPdfOptions {
   readonly outputPath: string;
   /** Name shown on the cover/footer. Defaults to "Whitekit". */
   readonly tester?: string;
-  /** Wordmark shown on the cover. Defaults to "Whitekit | AI Pentester by Whitekit". */
+  /** Wordmark shown on the cover. Defaults to "Whitekit | AI Pentester and Supply-Chain Security by Whitekit". */
   readonly brand?: string;
 }
 

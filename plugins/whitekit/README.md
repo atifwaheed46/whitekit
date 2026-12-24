@@ -1,6 +1,6 @@
 # Whitekit plugin
 
-Run Whitekit, an open-source AI pentester, from your coding agent. The
+Run Whitekit, an open-source AI pentester and supply-chain security tool, from your coding agent. The
 plugin ships one skill, `whitekit`, that drives the Whitekit CLI through the
 agent's shell: it checks prerequisites, scopes the target, validates model
 access and login, starts, monitors, and stops scans, then reads the report and

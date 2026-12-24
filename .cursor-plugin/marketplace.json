@@ -4,13 +4,13 @@
     "name": "atifwaheed46"
   },
   "metadata": {
-    "description": "Whitekit autonomous AI pentester, packaged as a plugin for Grok and Cursor."
+    "description": "Whitekit autonomous AI pentester and supply-chain security tool, packaged as a plugin for Grok and Cursor."
   },
   "plugins": [
     {
       "name": "whitekit",
       "source": "plugins/whitekit",
-      "description": "Run Whitekit, an open-source AI pentester, from your coding agent: preflight, scoping, validation, start, monitor, stop, and report triage for web apps and APIs you are authorized to test. Safety rules built in."
+      "description": "Run Whitekit, an open-source AI pentester and supply-chain security tool, from your coding agent: preflight, scoping, validation, start, monitor, stop, and report triage for web apps and APIs you are authorized to test. Safety rules built in."
     }
   ]
 }

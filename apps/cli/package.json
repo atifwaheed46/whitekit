@@ -1,7 +1,7 @@
 {
   "name": "whitekit",
   "version": "0.0.0",
-  "description": "Whitekit is an autonomous white-box AI pentester for web applications and APIs.",
+  "description": "Whitekit is an autonomous AI pentester and supply-chain security tool for web applications and APIs.",
   "type": "module",
   "main": "dist/index.mjs",
   "bin": {

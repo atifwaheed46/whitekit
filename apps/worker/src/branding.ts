@@ -9,7 +9,7 @@
  */
 
 export const PRODUCT_NAME = 'Whitekit';
-export const PRODUCT_DESCRIPTOR = 'AI Pentester by Whitekit';
+export const PRODUCT_DESCRIPTOR = 'AI Pentester and Supply-Chain Security by Whitekit';
 
 /** Cover wordmark for the Typst template, which parses the pipe. */
 export const TYPST_BRAND = `${PRODUCT_NAME} | ${PRODUCT_DESCRIPTOR}`;
